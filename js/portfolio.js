@@ -202,7 +202,7 @@ if (nav && !SHEETS) {
 document.getElementById('deck').innerHTML = (PAGES[PAGE] || PAGES.home)();
 
 const footEl = document.getElementById('site-foot');
-if (footEl && !SHEETS) footEl.innerHTML = `<div class="wrap foot-in"><a class="brand" href="${home}"${C.monogram ? ` aria-label="${esc(C.name)}, home"` : ''}>${C.monogram ? `<img src="${esc(url(C.monogram))}" alt="" width="28" height="28">` : esc(C.name)}</a>
+if (footEl && !SHEETS) footEl.innerHTML = `<div class="wrap foot-in"><p class="copy">© ${new Date().getFullYear()} ${esc(C.name)}</p>
   <ul>${closing.lines.map(([, v, href]) => `<li><a href="${esc(href)}"${href.startsWith('mailto:') ? '' : ' target="_blank" rel="noopener"'}>${esc(v)}</a></li>`).join('')}<li>${pdfLink('', 'Portfolio PDF')}</li></ul></div>`;
 /* Pins: arrows from a photo to the spot it shows on a drawing on the same page.
    "pins": [{"from": 1, "to": 0, "at": [x, y]}]; from/to are image positions on the page, at is a fraction of the drawing. */

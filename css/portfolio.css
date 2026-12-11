@@ -414,7 +414,6 @@ body:not(.doc-guide) .guide{display:none!important}
 .t-strip .cover-ruler svg{width:62%;margin:0 0 .4cqw}
 .t-strip .cover-ruler span{text-align:left;line-height:1.35;margin-top:1.2cqw}
 .t-strip .cover-ruler strong{display:block;font:400 max(15px,1.6cqw)/1.15 var(--serif);letter-spacing:.015em;color:var(--ink);margin-bottom:.35cqw}
-.site-foot .brand img{width:28px;height:28px;display:block}
 @media (max-width:720px){
 .home-sec .pin{grid-template-columns:minmax(0,1fr);padding:28px 18px 0}
 .t-home-about .pin{grid-template-areas:"intro" "photo" "body" "anchors";grid-template-rows:none}
@@ -491,3 +490,4 @@ body:not(.doc-guide) .guide{display:none!important}
 .site .t-opener .pin{padding-bottom:28px}
 }
 .site .t-opener img[src*=".png"]{mix-blend-mode:multiply}
+.site-foot .copy{margin:0;font:400 14px/1.4 var(--text);color:var(--mute)}
