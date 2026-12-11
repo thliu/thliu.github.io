@@ -9,10 +9,11 @@
    PICTURE each project's geometric symbol, drawn in one line weight, set on that ruler
    COLOUR paper #f8f8f8 (matches the drawings), ink #161616, grey #8a8a8a; brand colours come later
    TYPE   names in Newsreader regular (+1.5% tracking), ideas in Inter Tight 600, facts in Inter
-   LAYOUT desktop: one 11:8.5 plate per screen, snapped; phone: plates become stacked columns; print: one plate per page */
+   LAYOUT website (html.site): pages flow on one paper background under a fixed nav; each section keeps its 11:8.5 composition
+          print/ (html.sheets): one 11:8.5 plate per screen with page numbers, snapped; phone: plates become stacked columns; print: one plate per page */
 :root{color-scheme:light;--paper:#f8f8f8;--desk:#e9e9e6;--ink:#161616;--mute:#8a8a8a;--line:#d6d6d2;--ph:#efefec;--disp:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;--text:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;--serif:"Newsreader",Georgia,"Times New Roman",serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-snap-type:y proximity;scroll-padding-top:0}
+html.sheets{scroll-snap-type:y proximity;scroll-padding-top:0}
 body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.5 var(--text);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit}
@@ -271,3 +272,130 @@ body:not(.doc-guide) .guide{display:none!important}
 .rules b{display:block;font:600 max(14px,1.5cqw)/1.2 var(--disp);margin-bottom:.5cqw}
 .rules span{font:400 max(12px,1.15cqw)/1.4 var(--text);color:#333}
 @media (max-width:720px){.rules{grid-template-columns:minmax(0,1fr)}}
+
+/* ============================================================
+   WEBSITE (html.site): Home, Projects, project pages, Contact.
+   No paper sheets, page numbers or snapping: sections flow on one background under a fixed nav.
+   Each section keeps its 11:8.5 composition so the image layouts above still hold.
+   ============================================================ */
+.site{--gut:max(16px,3vw);--wrapw:min(100vw - 2 * var(--gut),1200px);--navh:60px;scroll-padding-top:var(--navh)}
+.site body{background:var(--paper)}
+.wrap{width:var(--wrapw);margin-inline:auto;padding-inline:calc(var(--wrapw) * .048)}
+.skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--ink);color:#fff;padding:8px 12px;border-radius:6px;font:500 14px/1 var(--text);text-decoration:none}
+.skip:focus{top:12px}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:10;height:var(--navh);background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.nav.scrolled{border-bottom-color:var(--line)}
+.nav-in{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{font:400 22px/1 var(--serif);letter-spacing:.012em;text-decoration:none;white-space:nowrap}
+.nav-links{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:4px;font:500 14px/1 var(--text)}
+.nav-links>li{position:relative;display:flex;align-items:center}
+.nav-links a{text-decoration:none;padding:9px 12px;border-radius:6px;white-space:nowrap}
+.nav-links>li>a:hover{background:#ececea}
+.nav-links a[aria-current="page"],.has-sub.in>a{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px}
+.sub-btn{display:grid;place-items:center;width:26px;height:30px;margin-left:-8px;padding:0;border:0;background:none;color:inherit;cursor:pointer;border-radius:6px}
+.sub-btn:hover{background:#ececea}
+.sub-btn svg{width:12px;height:12px;transition:transform .2s}
+.has-sub.open .sub-btn svg{transform:rotate(180deg)}
+.nav-sub{list-style:none;margin:0;position:absolute;top:100%;left:0;min-width:250px;padding:8px;background:var(--paper);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.08);display:none}
+.nav-sub::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
+.has-sub:hover .nav-sub,.has-sub.open .nav-sub{display:block}
+.nav-sub a{display:flex;align-items:center;gap:12px;padding:9px 10px;font:400 17px/1.1 var(--serif);letter-spacing:.012em}
+.nav-sub a:hover,.nav-sub a[aria-current="page"]{background:#ececea;text-decoration:none}
+.nav-sub svg{width:24px;height:24px;flex:none}
+.nav-pdf{display:inline-flex;align-items:center;gap:7px;margin-left:8px;border:1px solid var(--ink);border-radius:999px!important;padding:8px 14px!important}
+.nav-pdf:hover{background:var(--ink)!important;color:#fff}
+.nav-pdf svg,.btn svg{width:14px;height:14px}
+.menu-btn{display:none;align-items:center;gap:10px;border:0;background:none;font:500 14px/1 var(--text);color:inherit;padding:8px 0;cursor:pointer}
+.menu-btn i{position:relative;width:18px;height:2px;background:currentColor;transition:background .2s}
+.menu-btn i::before,.menu-btn i::after{content:"";position:absolute;left:0;width:18px;height:2px;background:currentColor;transition:transform .2s}
+.menu-btn i::before{top:-6px}.menu-btn i::after{top:6px}
+.nav.open .menu-btn i{background:transparent}
+.nav.open .menu-btn i::before{transform:translateY(6px) rotate(45deg)}
+.nav.open .menu-btn i::after{transform:translateY(-6px) rotate(-45deg)}
+
+/* sections */
+.site .deck{display:block;padding:var(--navh) 0 0}
+.site .panel{width:var(--wrapw);margin-inline:auto;background:none;box-shadow:none;scroll-snap-align:none}
+.site .t-cover .pin{padding-top:2cqw}
+.cover-ruler a{text-decoration:none;color:inherit;transition:transform .2s}
+.cover-ruler a:hover{transform:translateY(-3px)}
+.cover-ruler a:hover span{color:var(--ink)}
+
+/* page headings */
+.page{padding-block:clamp(32px,6vw,72px) clamp(56px,8vw,112px)}
+.page-hd{font:600 clamp(40px,5.4vw,68px)/1 var(--disp);letter-spacing:-.035em;margin:0 0 clamp(24px,3vw,40px)}
+.page-lede{font:400 clamp(17px,1.6vw,21px)/1.45 var(--text);max-width:40ch;margin:0 0 40px;text-wrap:pretty}
+.page-lede a{text-underline-offset:3px}
+
+/* projects: tiles */
+.tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.tile{display:grid;justify-items:center;gap:6px;height:100%;padding:clamp(28px,3vw,44px) 20px clamp(22px,2.4vw,32px);border:1px solid var(--line);border-radius:4px;text-decoration:none;text-align:center;background:#fbfbfa;transition:border-color .2s,background .2s}
+.tile-sym{display:grid;place-items:center;width:100%;aspect-ratio:16/10;margin-bottom:14px}
+.tile-sym svg{height:82%;aspect-ratio:1;width:auto;transition:transform .3s}
+.tile strong{font:400 clamp(22px,2vw,28px)/1.1 var(--serif);letter-spacing:.015em}
+.tile em{font:500 13px/1 var(--text);font-style:normal;color:var(--mute)}
+.tile:hover,.tile:focus-visible{border-color:var(--ink);background:#fff}
+.tile:hover .tile-sym svg{transform:scale(1.05)}
+@media (max-width:960px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:540px){.tiles{grid-template-columns:minmax(0,1fr)}.tile{padding:22px 16px 18px}.tile-sym{aspect-ratio:3/1;margin-bottom:8px}}
+
+/* contact */
+.contact-list{display:grid;grid-template-columns:auto 1fr;gap:16px 40px;margin:0 0 56px;font:400 clamp(18px,1.9vw,24px)/1.3 var(--text)}
+.contact-list dt{color:var(--mute)}
+.contact-list dd{margin:0}
+.contact-list a,.site-foot a{text-decoration:none;border-bottom:1px solid var(--line)}
+.contact-list a:hover,.site-foot a:hover{border-color:var(--ink)}
+.pdf-card{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;max-width:720px;padding:24px 0;border-top:2px solid var(--ink)}
+.pdf-card strong{display:block;font:600 20px/1.2 var(--disp)}
+.pdf-card span{color:var(--mute);font-size:15px}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;text-decoration:none;font:500 15px/1 var(--text);padding:14px 20px;border-radius:999px}
+.btn:hover{background:#333}
+
+/* project pages: previous / all / next */
+.pager{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;margin-top:clamp(24px,4vw,56px);padding-block:32px clamp(48px,6vw,80px);border-top:1px solid var(--line)}
+.pager>a{text-decoration:none}
+.pager .prev,.pager .next{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:16px;row-gap:6px;align-items:center}
+.pager span{grid-column:2;font:500 13px/1 var(--text);color:var(--mute)}
+.pager svg{grid-row:1/3;width:48px;height:48px;transition:transform .2s}
+.pager strong{grid-column:2;font:400 24px/1.1 var(--serif);letter-spacing:.015em}
+.pager .next{grid-template-columns:1fr auto;justify-self:end;text-align:right}
+.pager .next span,.pager .next strong{grid-column:1}
+.pager .next svg{grid-column:2}
+.pager .all{font:500 14px/1 var(--text);padding:10px 16px;border:1px solid var(--line);border-radius:999px}
+.pager .all:hover{border-color:var(--ink)}
+.pager a:hover strong{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* footer */
+.site-foot{border-top:1px solid var(--line)}
+.foot-in{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;padding-block:28px 40px}
+.site-foot ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px 24px;margin:0;padding:0;font:400 14px/1.4 var(--text);color:#444}
+.site-foot .brand{font-size:18px}
+
+/* phone */
+@media (max-width:720px){
+.site{--gut:0px;--navh:56px}
+.wrap{width:100%;padding-inline:18px}
+.site .panel{width:100%}
+.site .deck{padding-top:var(--navh)}
+.menu-btn{display:inline-flex}
+.nav-links{display:none;position:absolute;top:var(--navh);left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px 10px 18px;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(0,0,0,.06);max-height:calc(100svh - var(--navh));overflow:auto}
+.nav.open .nav-links{display:flex}
+.nav.open{border-bottom-color:var(--line)}
+.nav-links>li{display:block}
+.nav-links>li>a{display:block;padding:14px 8px;font-size:17px}
+.sub-btn{display:none}
+.nav-sub,.has-sub:hover .nav-sub{display:block;position:static;border:0;box-shadow:none;padding:0 0 6px 8px;min-width:0;background:none}
+.nav-sub::before{display:none}
+.nav-pdf{margin:10px 8px 0;justify-content:center}
+.pager{grid-template-columns:1fr 1fr;row-gap:28px}
+.pager .all{grid-column:1/-1;grid-row:2;justify-self:center}
+.pager svg{width:36px;height:36px}
+.pager strong{font-size:19px}
+.contact-list{grid-template-columns:minmax(0,1fr);gap:4px}
+.contact-list dd{margin-bottom:14px}
+}
+@media print{.nav,.site-foot,.pager,.skip{display:none!important}.site .deck{padding:0}}
+/* Home: the cover and about sections need less height than a sheet */
+@media screen and (min-width:721px){.site .t-cover{aspect-ratio:11/6.4}.site .t-about{aspect-ratio:11/7}}

@@ -1,6 +1,12 @@
-/* Shared page builder for index.html and guide.html. Reads the page's <script id="content"> block. */
+/* Shared page builder for every page. Reads window.PORTFOLIO from js/content.js.
+   Each page's <body> says which page it is: data-page="home | projects | project | contact | print | 404",
+   data-project="<slug>" on a project page, and data-root, the path back to the site root ("", "../" or "../../"). */
 {
-const C = JSON.parse(document.getElementById('content').textContent);
+const C = structuredClone(window.PORTFOLIO);
+const ROOT = document.body.dataset.root || '';
+const PAGE = document.body.dataset.page || 'home';
+const SHEETS = PAGE === 'print';
+const url = s => /^([a-z]+:|\/|#)/i.test(s) ? s : ROOT + s;
 /* "hidden": true on a project keeps its pages in the file but leaves them out of the portfolio */
 const HIDE = new Set(C.projects.filter(p => p.hidden).map(p => p.slug));
 C.projects = C.projects.filter(p => !p.hidden);
@@ -55,7 +61,7 @@ const fig = (im = {}, extra = '') => {
   const fit = (im.fit === 'cover' ? ' cover' : '') + (im.ratio && !im.src ? ' sized' : '');
   const rs = im.ratio && !im.src ? ` style="--r:${esc(im.ratio.split('/').reduce((a, b) => a / b))}"` : '';
   const ph = `<div class="ph"><b>${esc(im.caption || im.alt || 'Image')}</b>${im.hint ? `<i>${esc(im.hint)}</i>` : ''}${im.src ? `<code>${esc(im.src)}</code>` : ''}</div>`;
-  const img = im.src ? `<img src="${esc(im.src)}${C.imageVersion ? (im.src.includes('?') ? '&' : '?') + 'v=' + encodeURIComponent(C.imageVersion) : ''}" alt="${esc(im.alt || im.caption)}" loading="lazy" onerror="this.replaceWith(document.createRange().createContextualFragment(this.dataset.ph))" data-ph="${esc(ph)}">` : ph;
+  const img = im.src ? `<img src="${esc(url(im.src))}${C.imageVersion ? (im.src.includes('?') ? '&' : '?') + 'v=' + encodeURIComponent(C.imageVersion) : ''}" alt="${esc(im.alt || im.caption)}" loading="lazy" onerror="this.replaceWith(document.createRange().createContextualFragment(this.dataset.ph))" data-ph="${esc(ph)}">` : ph;
   const fh = im.height ? ` fh" style="--fh:${esc(im.height)}` : '';
   return `<figure class="f ${extra}${fh}"><div class="ib${fit}"${rs}>${img}</div>${im.caption ? `<figcaption>${esc(im.caption)}${im.credit ? `<span class="cr">${esc(im.credit)}</span>` : ''}</figcaption>` : ''}</figure>`;
 };
@@ -66,12 +72,15 @@ const foot = (p, n) => {
 };
 const head = (t, d = {}) => t ? `<div>${d.guide ? `<span class="tag">${esc(d.guide)}</span>` : ''}<h2 class="hd">${esc(t)}</h2>${d.sub ? `<p class="sub">${esc(d.sub)}</p>` : ''}</div>` : '';
 
+const home = ROOT || './';
+const projectUrl = slug => `${ROOT}projects/${slug}/`;
+
 /* Find the first page of each project, for the contents list */
 const firstPage = {};
 C.panels.forEach((d, i) => { if (d.type === 'opener' && !(d.project in firstPage)) firstPage[d.project] = i + 1; });
 
 const R = {
-  cover: d => `<div class="bd"><div class="cover-ruler">${P.map(p => `<div>${sym(p.slug)}<span>${esc(p.scale)}</span></div>`).join('')}</div></div>
+  cover: d => `<div class="bd"><div class="cover-ruler">${P.map(p => SHEETS ? `<div>${sym(p.slug)}<span>${esc(p.scale)}</span></div>` : `<a href="${projectUrl(p.slug)}" aria-label="${esc(p.title)}">${sym(p.slug)}<span>${esc(p.scale)}</span></a>`).join('')}</div></div>
     <div><h1 class="cover-name">${esc(d.name || C.name)}</h1><p class="cover-st">${esc(d.statement || C.statement)}</p></div>`,
   about: d => `${head(d.headline)}<div class="bd"><p class="about-body">${esc(d.body)}</p>
     <dl class="anchors">${d.anchors.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>`,
@@ -102,26 +111,84 @@ const R = {
   closing: d => `${head(d.headline)}<div class="bd closing"><dl>${d.lines.map(([k, v, href]) => `<dt>${esc(k)}</dt><dd>${href ? `<a href="${esc(href)}"${href.startsWith('mailto:') ? '' : ' target="_blank" rel="noopener"'}>${esc(v)}</a>` : `<span class="todo">${esc(v)}</span>`}</dd>`).join('')}</dl></div>`
 };
 
+/* One section per panel. Page numbers and the project footer only appear on the printable sheets (print/) */
 const seen = new Set();
-document.getElementById('deck').innerHTML = C.panels.map((d, i) => {
+const panel = d => {
+  const i = C.panels.indexOf(d);
   let id = d.id || '';
   if (!id && d.type === 'opener' && !seen.has(d.project)) { id = d.project; seen.add(d.project); }
   const body = (R[d.type] || (() => ''))(d);
   if ((d.guide || d.type === 'guide') && C.layoutGuide === false) return '';
-  return `<section class="panel t-${esc(d.type)}${d.layout ? ' L-' + esc(d.layout) : ''}${d.guide || d.type === 'guide' ? ' guide' : ''}${d.pins || d.callouts ? ' has-pins' : ''}${d.captions === 'side' ? ' cap-side' : ''}"${id ? ` id="${esc(id)}"` : ''}${d.pins || d.callouts ? ` data-pins='${esc(JSON.stringify(d.pins || []))}'` : ''}><div class="pin">${body}${foot(d.project, i + 1)}</div></section>`;
-}).join('');
+  return `<section class="panel t-${esc(d.type)}${d.layout ? ' L-' + esc(d.layout) : ''}${d.guide || d.type === 'guide' ? ' guide' : ''}${d.pins || d.callouts ? ' has-pins' : ''}${d.captions === 'side' ? ' cap-side' : ''}"${id ? ` id="${esc(id)}"` : ''}${d.pins || d.callouts ? ` data-pins='${esc(JSON.stringify(d.pins || []))}'` : ''}><div class="pin">${body}${SHEETS ? foot(d.project, i + 1) : ''}</div></section>`;
+};
 
-/* Arrow keys and Page keys step one plate at a time on wide screens */
-const plates = [...document.querySelectorAll('.panel')];
-addEventListener('keydown', e => {
-  if (innerWidth <= 720 || e.metaKey || e.ctrlKey || e.altKey) return;
-  const dir = ['ArrowDown','ArrowRight','PageDown'].includes(e.key) ? 1 : ['ArrowUp','ArrowLeft','PageUp'].includes(e.key) ? -1 : 0;
-  if (!dir) return;
-  const mid = innerHeight / 2;
-  const cur = plates.findIndex(p => { const r = p.getBoundingClientRect(); return r.top <= mid && r.bottom >= mid; });
-  const next = plates[Math.max(0, Math.min(plates.length - 1, (cur < 0 ? 0 : cur) + dir))];
-  if (next) { e.preventDefault(); next.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center'}); }
-});
+/* Website pages */
+const closing = C.panels.find(d => d.type === 'closing') || {lines: []};
+const pdf = C.pdf;
+const contactList = () => `<dl class="contact-list">${closing.lines.map(([k, v, href]) => `<dt>${esc(k)}</dt><dd><a href="${esc(href)}"${href.startsWith('mailto:') ? '' : ' target="_blank" rel="noopener"'}>${esc(v)}</a></dd>`).join('')}</dl>`;
+const pdfLink = (cls, text) => pdf ? `<a class="${cls}" href="${esc(url(pdf.href))}" download="Tony Liu Portfolio.pdf">${text}</a>` : '';
+const arrow = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5l4-4M3 14h10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>`;
+const SLUG = document.body.dataset.project;
+
+const PAGES = {
+  home: () => C.panels.filter(d => d.type === 'cover' || d.type === 'about').map(panel).join(''),
+  print: () => C.panels.map(panel).join(''),
+  project: () => {
+    const i = idx[SLUG], prev = P[(i - 1 + P.length) % P.length], next = P[(i + 1) % P.length];
+    return C.panels.filter(d => d.project === SLUG).map(panel).join('') +
+      `<nav class="pager wrap" aria-label="More projects">
+        <a class="prev" href="${projectUrl(prev.slug)}"><span>Previous project</span>${sym(prev.slug)}<strong>${esc(prev.title)}</strong></a>
+        <a class="all" href="${ROOT}projects/">All projects</a>
+        <a class="next" href="${projectUrl(next.slug)}"><span>Next project</span>${sym(next.slug)}<strong>${esc(next.title)}</strong></a>
+      </nav>`;
+  },
+  projects: () => `<section class="page wrap"><h1 class="page-hd">Projects</h1>
+    <ul class="tiles">${P.map(p => `<li><a class="tile" href="${projectUrl(p.slug)}"><span class="tile-sym">${sym(p.slug)}</span><strong>${esc(p.title)}</strong><em>${esc(p.scale)}</em></a></li>`).join('')}</ul></section>`,
+  contact: () => `<section class="page wrap contact"><h1 class="page-hd">Contact</h1>
+    <p class="page-lede">${esc(closing.headline || 'Thank you')} for looking. I'd love to hear from you.</p>
+    ${contactList()}
+    ${pdf ? `<div class="pdf-card"><div><strong>Portfolio PDF</strong><span>Every project in one document, ${esc(pdf.size || 'PDF')}</span></div>${pdfLink('btn', `${arrow}Download PDF`)}</div>` : ''}</section>`,
+  '404': () => `<section class="page wrap"><h1 class="page-hd">Page not found</h1><p class="page-lede">That page doesn't exist. Try the <a href="${home}">home page</a> or <a href="${ROOT}projects/">all projects</a>.</p></section>`
+};
+
+/* Old one-page links (#bowtie-library, #contents, #contact) go to their new pages */
+if (PAGE === 'home' && location.hash) {
+  const h = decodeURIComponent(location.hash.slice(1));
+  const to = idx[h] !== undefined ? projectUrl(h) : h === 'contents' ? `${ROOT}projects/` : h === 'contact' ? `${ROOT}contact/` : '';
+  if (to) location.replace(to);
+}
+
+/* Navigation: Home · Projects (with a menu of every project) · Contact · Download PDF */
+const cur = (p, s) => PAGE === p && (!s || s === SLUG) ? ' aria-current="page"' : '';
+const nav = document.getElementById('nav');
+if (nav && !SHEETS) {
+  nav.innerHTML = `<div class="nav-in wrap">
+    <a class="brand" href="${home}">${esc(C.name)}</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><span>Menu</span><i></i></button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="${home}"${cur('home')}>Home</a></li>
+      <li class="has-sub${PAGE === 'project' ? ' in' : ''}"><a href="${ROOT}projects/"${cur('projects')}>Projects</a><button class="sub-btn" type="button" aria-expanded="false" aria-controls="nav-sub" aria-label="Show projects"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        <ul class="nav-sub" id="nav-sub">${P.map(p => `<li><a href="${projectUrl(p.slug)}"${cur('project', p.slug)}>${sym(p.slug)}${esc(p.title)}</a></li>`).join('')}</ul></li>
+      <li><a href="${ROOT}contact/"${cur('contact')}>Contact</a></li>
+      <li>${pdfLink('nav-pdf', `${arrow}Download PDF`)}</li>
+    </ul></div>`;
+  const menuBtn = nav.querySelector('.menu-btn'), subBtn = nav.querySelector('.sub-btn'), sub = nav.querySelector('.has-sub');
+  const setMenu = open => { menuBtn.setAttribute('aria-expanded', open); nav.classList.toggle('open', open); };
+  const setSub = open => { subBtn.setAttribute('aria-expanded', open); sub.classList.toggle('open', open); };
+  menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
+  subBtn.addEventListener('click', e => { e.stopPropagation(); setSub(subBtn.getAttribute('aria-expanded') !== 'true'); });
+  document.addEventListener('click', e => { if (!sub.contains(e.target)) setSub(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (sub.classList.contains('open')) { setSub(false); subBtn.focus(); } setMenu(false); } });
+  sub.addEventListener('focusout', e => { if (!sub.contains(e.relatedTarget)) setSub(false); });
+  const shade = () => nav.classList.toggle('scrolled', scrollY > 4);
+  addEventListener('scroll', shade, {passive: true}); shade();
+}
+
+document.getElementById('deck').innerHTML = (PAGES[PAGE] || PAGES.home)();
+
+const footEl = document.getElementById('site-foot');
+if (footEl && !SHEETS) footEl.innerHTML = `<div class="wrap foot-in"><a class="brand" href="${home}">${esc(C.name)}</a>
+  <ul>${closing.lines.map(([, v, href]) => `<li><a href="${esc(href)}"${href.startsWith('mailto:') ? '' : ' target="_blank" rel="noopener"'}>${esc(v)}</a></li>`).join('')}<li>${pdfLink('', 'Portfolio PDF')}</li></ul></div>`;
 /* Pins: arrows from a photo to the spot it shows on a drawing on the same page.
    "pins": [{"from": 1, "to": 0, "at": [x, y]}]; from/to are image positions on the page, at is a fraction of the drawing. */
 const shown = img => {
