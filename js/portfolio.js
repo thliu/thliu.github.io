@@ -1,0 +1,227 @@
+/* Shared page builder for index.html and guide.html. Reads the page's <script id="content"> block. */
+{
+const C = JSON.parse(document.getElementById('content').textContent);
+/* "hidden": true on a project keeps its pages in the file but leaves them out of the portfolio */
+const HIDE = new Set(C.projects.filter(p => p.hidden).map(p => p.slug));
+C.projects = C.projects.filter(p => !p.hidden);
+C.panels = C.panels.filter(p => !HIDE.has(p.project));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P = C.projects;
+document.body.classList.toggle('doc-guide', !!C.guideDoc);
+const idx = Object.fromEntries(P.map((p, i) => [p.slug, i]));
+const pt = (r, a) => [r * Math.cos(a * Math.PI / 180), r * Math.sin(a * Math.PI / 180)].map(v => v.toFixed(2));
+
+/* Symbols: one line weight, 48-unit box centred on 0,0 */
+const bowtie = (a, s = 1) => {
+  const q = [[-21,-9],[-4,-2.6],[4,-2.6],[21,-9],[21,9],[4,2.6],[-4,2.6],[-21,9]].map(([x,y]) => `${x*s},${y*s}`).join(' ');
+  return `<polygon points="${q}" transform="rotate(${a})"/>`;
+};
+const wedge = (a0, a1, r0, r1) => {
+  const [x0,y0] = pt(r0,a0), [x1,y1] = pt(r1,a0), [x2,y2] = pt(r1,a1), [x3,y3] = pt(r0,a1);
+  return `<path d="M${x0} ${y0}L${x1} ${y1}A${r1} ${r1} 0 0 1 ${x2} ${y2}L${x3} ${y3}A${r0} ${r0} 0 0 0 ${x0} ${y0}Z"/>`;
+};
+const SYM = {
+  /* St. Louis Kitchen: plan of the L-shaped counter and island; dashed, the left counter Tony proposed */
+  'kitchen': `<path d="M-10.1 -14.1H22V14.1H15V-7H-10.1Z"/><rect x="-6.8" y="1.9" width="13.9" height="12.2"/><path class="dash" d="M-20.58 1.9H-22V3.26M-16.32 1.9H-14.9V3.26M-22 12.74V14.1H-20.58M-14.9 12.74V14.1H-16.32M-19.16 1.9H-17.74M-19.16 14.1H-17.74M-22 4.61V5.97M-14.9 4.61V5.97M-22 7.32V8.68M-14.9 7.32V8.68M-22 10.03V11.39M-14.9 10.03V11.39"/>`,
+  /* Lending Pavilion: six rhombus modules around a hexagon, one side left open */
+  'lending-pavilion': `<path d="M-11 -19.1H11L4.9 -8.5H-4.9ZM-11 -19.1L-22 0H-9.8L-4.9 -8.5M-22 0L-11 19.1L-4.9 8.5L-9.8 0M-4.9 8.5H4.9L11 19.1H-11M9.8 0H22L11 19.1M4.9 8.5L9.8 0"/>`,
+  /* Bowtie: roof plan; the upper floor's two wings and core in the main line, the floor below (turned the other way) in the light line */
+  'bowtie-library': `<path d="M-6.2 -22L19.8 -6.9L0.4 4.4L-3.1 10.4V22L-19.7 12.4L-9.7 6.6L-6.2 0.6ZM-6.2 0.6L0.4 4.4M-9.7 6.6L-3.1 10.4"/><path class="w1" d="M-6.2 -0.44H-8.2L-20 -7.3V11.9L-10 6.2M-8.2 -0.44V4.03M13.1 -10.8L16.5 -12.8V-8.8M16.5 -4.9V17.4L-1.2 7.2"/>`,
+  /* Leimert: roof plan of three volumes; heavy, medium and light lines read as three roof heights */
+  'leimert-threshold': `<path class="w3" d="M-22 -14.6H-12.3V1.9H4.5V14.6H-22Z"/><path class="w2" d="M-12.3 -14.6H4.5V-4.4H22V14.6H4.5"/><path class="w1" d="M4.5 -14.6H22V-4.4"/>`,
+  'little-fox': `<path d="M-17 -18L-6 -6H6L17 -18L15 4L0 19L-15 4Z"/><path d="M-5 8L0 13L5 8"/>`,
+  /* Roster: outline of the Roster hand mark, open at the wrist */
+  'roster': `<path d="M-0.38 21.89L0.35 17.07L0.62 15.78L1.20 14.08L1.95 12.61L2.86 11.30L3.97 10.07L5.06 9.12L7.24 7.57L8.20 6.58L14.28 -2.42L14.55 -3.01L14.64 -3.52L14.49 -4.49L13.93 -5.26L13.04 -5.70L12.04 -5.65L11.23 -5.29L10.53 -4.79L6.49 -0.75L6.18 -0.69L5.97 -0.86L5.95 -1.28L8.96 -15.64L8.93 -16.44L8.25 -17.78L7.90 -18.08L7.38 -18.30L6.93 -18.35L6.33 -18.21L5.61 -17.73L5.12 -17.22L4.64 -16.27L1.91 -6.85L1.71 -6.78L1.64 -6.97L3.17 -19.96L2.98 -20.68L2.52 -21.34L1.80 -21.85L1.13 -22.00L0.29 -21.86L-0.63 -21.28L-1.17 -20.75L-1.55 -20.00L-3.62 -7.57L-3.80 -7.68L-3.49 -17.46L-3.82 -18.29L-4.66 -19.04L-5.48 -19.31L-6.03 -19.31L-6.54 -19.19L-7.33 -18.69L-7.90 -17.87L-8.02 -17.39L-9.29 -6.10L-9.42 -6.16L-9.44 -11.89L-9.62 -12.71L-10.01 -13.54L-10.38 -14.05L-10.91 -14.49L-11.45 -14.70L-12.05 -14.74L-12.67 -14.59L-13.31 -14.22L-13.72 -13.78L-13.99 -13.19L-14.64 -3.64L-14.64 -1.80L-14.46 0.15L-14.13 1.92L-13.48 4.13L-10.83 10.43L-13.03 21.91"/>`
+};
+const sym = (slug, cls = '') => `<svg class="${cls}" viewBox="-24 -24 48 48" aria-hidden="true"><g class="sym">${SYM[slug] || ''}</g></svg>`;
+
+/* Monogram options */
+const MONO = [
+  {name: 'Line ligature', note: 'T and L share one stem, drawn in the same line as the project symbols. Used as the favicon and beside your name.', svg: `<rect class="fr" x="-21" y="-21" width="42" height="42"/><path class="fr" d="M-11 -11H11M-1.5 -11V11H11"/>`}
+];
+const mark = (svg, cls = '', z = 0) => `<svg class="${cls}" viewBox="-24 -24 48 48"${z ? ` width="${z}" height="${z}"` : ''} aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="${z ? (z < 40 ? 3.2 : 2) : 2.2}" stroke-linejoin="miter" ${z ? '' : 'vector-effect="non-scaling-stroke"'}>${svg.replace(/class="fr" /g, z ? '' : 'vector-effect="non-scaling-stroke" ')}</g></svg>`;
+
+/* Large diagrams for "idea" pages */
+const DIAG = {
+  'bowtie-rotations': () => `<svg viewBox="0 0 330 140" aria-label="Three floor plans rotating around one core"><g class="sym">${
+    [[-0,'0°'],[-30,'−30°'],[30,'+30°']].map(([a], i) => `<g transform="translate(${55 + i*110} 70) scale(2.2)">${bowtie(a)}<rect x="-3.6" y="-3.6" width="7.2" height="7.2"/></g>`).join('')
+  }<path class="thin" d="M55 70H275"/></g></svg>`,
+  'pavilion-ring': () => `<svg viewBox="-60 -50 120 100" aria-label="Five modules arranged around a ring"><g class="sym">${
+    [0,1,2,3,4].map(i => wedge(-90 + i*60 + 3, -90 + i*60 + 57, 12, 44)).join('')
+  }<path class="thin" d="M0 0L${pt(44,210).join(' ')}M0 0L${pt(44,270).join(' ')}"/><circle r="2"/></g></svg>`
+};
+
+const fig = (im = {}, extra = '') => {
+  const fit = (im.fit === 'cover' ? ' cover' : '') + (im.ratio && !im.src ? ' sized' : '');
+  const rs = im.ratio && !im.src ? ` style="--r:${esc(im.ratio.split('/').reduce((a, b) => a / b))}"` : '';
+  const ph = `<div class="ph"><b>${esc(im.caption || im.alt || 'Image')}</b>${im.hint ? `<i>${esc(im.hint)}</i>` : ''}${im.src ? `<code>${esc(im.src)}</code>` : ''}</div>`;
+  const img = im.src ? `<img src="${esc(im.src)}${C.imageVersion ? (im.src.includes('?') ? '&' : '?') + 'v=' + encodeURIComponent(C.imageVersion) : ''}" alt="${esc(im.alt || im.caption)}" loading="lazy" onerror="this.replaceWith(document.createRange().createContextualFragment(this.dataset.ph))" data-ph="${esc(ph)}">` : ph;
+  const fh = im.height ? ` fh" style="--fh:${esc(im.height)}` : '';
+  return `<figure class="f ${extra}${fh}"><div class="ib${fit}"${rs}>${img}</div>${im.caption ? `<figcaption>${esc(im.caption)}${im.credit ? `<span class="cr">${esc(im.credit)}</span>` : ''}</figcaption>` : ''}</figure>`;
+};
+const foot = (p, n) => {
+  if (!p) return `<footer class="ft"><span></span><span></span><span class="no">${n}</span></footer>`;
+  const i = idx[p];
+  return `<footer class="ft"><span class="who">${sym(p)}${esc(P[i].title)}</span><span class="ruler" aria-label="${esc(P[i].scale)}">${P.map((_, j) => `<i class="${j === i ? 'on' : ''}"></i>`).join('')}</span><span class="no">${n}</span></footer>`;
+};
+const head = (t, d = {}) => t ? `<div>${d.guide ? `<span class="tag">${esc(d.guide)}</span>` : ''}<h2 class="hd">${esc(t)}</h2>${d.sub ? `<p class="sub">${esc(d.sub)}</p>` : ''}</div>` : '';
+
+/* Find the first page of each project, for the contents list */
+const firstPage = {};
+C.panels.forEach((d, i) => { if (d.type === 'opener' && !(d.project in firstPage)) firstPage[d.project] = i + 1; });
+
+const R = {
+  cover: d => `<div class="bd"><div class="cover-ruler">${P.map(p => `<div>${sym(p.slug)}<span>${esc(p.scale)}</span></div>`).join('')}</div></div>
+    <div><h1 class="cover-name">${esc(d.name || C.name)}</h1><p class="cover-st">${esc(d.statement || C.statement)}</p></div>`,
+  about: d => `${head(d.headline)}<div class="bd"><p class="about-body">${esc(d.body)}</p>
+    <dl class="anchors">${d.anchors.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>`,
+  contents: d => `${head('Contents')}<div class="bd"><ol class="toc" style="--rows:${Math.ceil(P.length / 2)}">${P.map(p => `<li><a href="#${esc(p.slug)}">${sym(p.slug)}<span><strong>${esc(p.title)}</strong><br><em>${esc(p.scale)}</em></span><span class="pg">${firstPage[p.slug] || ''}</span></a></li>`).join('')}</ol></div>`,
+  opener: d => { const p = P[idx[d.project]];
+    return `<div class="bd"><div class="op-l">${sym(d.project, 'big')}
+      <div><p class="op-scale">${esc(p.scale)}</p><h2 class="op-title">${esc(p.title)}</h2><p class="op-concept">${esc(d.concept)}</p></div>
+      <dl class="op-meta">${(d.meta || []).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>${fig(d.hero)}</div>`; },
+  idea: d => `${head(d.headline)}<div class="bd"><div class="diagram">${d.diagram === 'image' ? fig(d.image) : (DIAG[d.diagram] ? DIAG[d.diagram]() : '')}
+      ${d.labels ? `<ol class="dg-labels">${d.labels.map(l => `<li>${esc(l)}</li>`).join('')}</ol>` : ''}</div>
+      <div class="idea-side">${(d.images || []).map(im => fig(im)).join('')}</div></div>`,
+  single: d => `${head(d.headline)}<div class="bd">${fig(d.image)}<p class="note">${esc(d.note)}</p></div>`,
+  row: d => `${head(d.headline)}<div class="bd">${d.images.map(im => fig(im)).join('')}</div>`,
+  stack: d => `${head(d.headline)}<div class="bd"><div class="stack-imgs">${d.images.map(im => fig(im)).join('')}</div><p class="note">${esc(d.note)}</p></div>`,
+  phones: d => `${head(d.headline)}<div class="bd">${d.images.map(im => fig(im)).join('')}</div>`,
+  grid: d => `${head(d.headline)}<div class="bd">${d.images.map(im => fig(im)).join('')}</div>`,
+  cols: d => `${head(d.headline, d)}<div class="bd">${d.images.map((im, i) => fig(im).replace('<figure class="f ', `<figure style="grid-area:${'abcdefghi'[i]}" class="f `)).join('')}${d.note ? `<p class="note">${esc(d.note)}</p>` : ''}${(d.callouts || []).map((c, i) => `<div class="co" style="grid-area:${'pqrs'[i]}" data-img="${c.image}" data-at="${c.at.join(',')}"><b>${esc(c.title)}</b><span>${esc(c.text)}</span></div>`).join('')}</div>`,
+  monogram: d => { const m = MONO[0]; return `${head(d.headline, d)}<div class="bd mono"><figure>${mark(m.svg, 'big')}<div class="sizes">${[64, 32, 16].map(z => mark(m.svg, '', z)).join('')}</div><figcaption><b>${esc(m.name)}</b><span>${esc(m.note)}</span></figcaption></figure><div class="uses"><div class="lock">${mark(m.svg, '', 0)}${esc(C.name)}</div><span class="tab">${mark(m.svg, '', 16)}${esc(C.name)} · Portfolio</span></div></div>`; },
+  fonts: d => `${head(d.headline, d)}<div class="bd fonts" style="align-content:start;gap:0"><div>${d.options.map(o => { const st = `font-family:'${o.family}';font-weight:${o.weight};letter-spacing:${o.track};font-variation-settings:${o.axes || 'normal'}`; return `<div class="row${o.pick ? ' pick' : ''}"><div class="k"><b>${esc(o.label)}</b>${esc(o.note)}</div><div class="nm" style="${st}">${esc(C.name)}</div><div><div class="tt" style="${st}">Clarkson Valley Kitchen</div><div class="hl">A room for three generations to cook together</div></div></div>`; }).join('')}</div></div>`,
+  typespec: d => `${head(d.headline, d)}<div class="bd" style="align-content:start;gap:0"><dl style="margin:0">${[
+    ['Names', '<span style="font:400 5cqw/1 var(--serif);letter-spacing:.012em">Tony Liu</span>&ensp;<span style="font:400 3cqw/1 var(--serif);letter-spacing:.015em">Bowtie Library</span>', 'Newsreader, regular, tracked +1.5%. Your name, project titles, contents'],
+    ['Ideas', '<span style="font:600 3.1cqw/1.05 var(--disp);letter-spacing:-.02em">People first, then build</span>', 'Inter Tight, semibold. Headlines and one-line concepts'],
+    ['Facts', '<span style="font:500 1.4cqw/1.3 var(--text)">Storytime living room</span><br><span style="font:400 1.4cqw/1.3 var(--text);color:var(--mute)">Interior design: Envelope Architecture + Design</span>', 'Inter, regular and medium. Captions, credits, notes, labels']
+  ].map(([k, v, n]) => `<div class="spec"><dt>${k}</dt><dd>${v}</dd><dd class="s">${n}</dd></div>`).join('')}</dl>
+  <div class="sw">${[['#f8f8f8', 'Paper', 'Screen, 3% grey'], ['#ffffff', 'Paper', 'Print, white'], ['#161616', 'Ink', 'Text, symbols'], ['#8a8a8a', 'Grey', 'Labels, page numbers'], ['#d6d6d2', 'Line', 'Rules, dividers']].map(([c, n, u]) => `<div><i style="background:${c}"></i>${n}<br><span>${c}, ${u}</span></div>`).join('')}</div></div>`,
+  rules: d => `${head(d.headline, d)}<div class="bd"><ol class="rules">${d.rules.map(([t, x]) => `<li><b>${esc(t)}</b><span>${esc(x)}</span></li>`).join('')}</ol></div>`,
+  guide: d => `${head(d.headline)}<div class="bd"><div class="cols3"><span>Column 1</span><span>Column 2</span><span>Column 3</span></div><p>${esc(d.body)}</p></div>`,
+  closing: d => `${head(d.headline)}<div class="bd closing"><dl>${d.lines.map(([k, v, href]) => `<dt>${esc(k)}</dt><dd>${href ? `<a href="${esc(href)}"${href.startsWith('mailto:') ? '' : ' target="_blank" rel="noopener"'}>${esc(v)}</a>` : `<span class="todo">${esc(v)}</span>`}</dd>`).join('')}</dl></div>`
+};
+
+const seen = new Set();
+document.getElementById('deck').innerHTML = C.panels.map((d, i) => {
+  let id = d.id || '';
+  if (!id && d.type === 'opener' && !seen.has(d.project)) { id = d.project; seen.add(d.project); }
+  const body = (R[d.type] || (() => ''))(d);
+  if ((d.guide || d.type === 'guide') && C.layoutGuide === false) return '';
+  return `<section class="panel t-${esc(d.type)}${d.layout ? ' L-' + esc(d.layout) : ''}${d.guide || d.type === 'guide' ? ' guide' : ''}${d.pins || d.callouts ? ' has-pins' : ''}${d.captions === 'side' ? ' cap-side' : ''}"${id ? ` id="${esc(id)}"` : ''}${d.pins || d.callouts ? ` data-pins='${esc(JSON.stringify(d.pins || []))}'` : ''}><div class="pin">${body}${foot(d.project, i + 1)}</div></section>`;
+}).join('');
+
+/* Arrow keys and Page keys step one plate at a time on wide screens */
+const plates = [...document.querySelectorAll('.panel')];
+addEventListener('keydown', e => {
+  if (innerWidth <= 720 || e.metaKey || e.ctrlKey || e.altKey) return;
+  const dir = ['ArrowDown','ArrowRight','PageDown'].includes(e.key) ? 1 : ['ArrowUp','ArrowLeft','PageUp'].includes(e.key) ? -1 : 0;
+  if (!dir) return;
+  const mid = innerHeight / 2;
+  const cur = plates.findIndex(p => { const r = p.getBoundingClientRect(); return r.top <= mid && r.bottom >= mid; });
+  const next = plates[Math.max(0, Math.min(plates.length - 1, (cur < 0 ? 0 : cur) + dir))];
+  if (next) { e.preventDefault(); next.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center'}); }
+});
+/* Pins: arrows from a photo to the spot it shows on a drawing on the same page.
+   "pins": [{"from": 1, "to": 0, "at": [x, y]}]; from/to are image positions on the page, at is a fraction of the drawing. */
+const shown = img => {
+  const b = img.getBoundingClientRect(), nw = img.naturalWidth, nh = img.naturalHeight;
+  if (!nw || !nh) return null;
+  const cs = getComputedStyle(img);
+  if (cs.objectFit === 'cover') return {x: b.left, y: b.top, w: b.width, h: b.height};
+  const s = Math.min(b.width / nw, b.height / nh), w = nw * s, h = nh * s;
+  const [px, py] = cs.objectPosition.split(' ').map(v => parseFloat(v) / 100);
+  return {x: b.left + (b.width - w) * px, y: b.top + (b.height - h) * py, w, h};
+};
+const drawPins = sec => {
+  const bd = sec.querySelector('.bd'); if (!bd) return;
+  bd.querySelector('.pins')?.remove();
+  const imgs = [...bd.querySelectorAll('figure')].map(f => f.querySelector('img'));
+  const o = bd.getBoundingClientRect(); if (!o.width) return;
+  const g = o.width * .008, head = o.width * .0075;
+  let out = '';
+  for (const p of JSON.parse(sec.dataset.pins)) {
+    const a = imgs[p.from] && shown(imgs[p.from]), t = imgs[p.to] && shown(imgs[p.to]);
+    if (!a || !t) continue;
+    const x1 = a.x - o.left - g, y1 = a.y - o.top + a.h / 2;
+    const x2 = t.x - o.left + t.w * p.at[0], y2 = t.y - o.top + t.h * p.at[1];
+    const ang = Math.atan2(y2 - y1, x2 - x1), c = Math.cos(ang), s = Math.sin(ang);
+    const tip = `${x2},${y2} ${x2 - head * c + head * .5 * s},${y2 - head * s - head * .5 * c} ${x2 - head * c - head * .5 * s},${y2 - head * s + head * .5 * c}`;
+    out += `<line x1="${x1}" y1="${y1}" x2="${x2 - head * .8 * c}" y2="${y2 - head * .8 * s}" class="halo"/><line x1="${x1}" y1="${y1}" x2="${x2 - head * .8 * c}" y2="${y2 - head * .8 * s}"/><polygon points="${tip}"/><circle cx="${x1}" cy="${y1}" r="${o.width * .0022}"/>`;
+  }
+  /* Callouts: an arrow from each note to the part of the image it describes */
+  for (const co of bd.querySelectorAll('.co')) {
+    const t = imgs[+co.dataset.img] && shown(imgs[+co.dataset.img]); if (!t) continue;
+    const at = co.dataset.at.split(',').map(Number), cb = co.getBoundingClientRect();
+    const x2 = t.x - o.left + t.w * at[0], y2 = t.y - o.top + t.h * at[1];
+    const above = cb.bottom <= t.y + 1;
+    const x1 = cb.left - o.left + Math.min(cb.width * .25, o.width * .03), y1 = above ? cb.bottom - o.top + g : cb.top - o.top - g;
+    const ang = Math.atan2(y2 - y1, x2 - x1), c = Math.cos(ang), s = Math.sin(ang);
+    const tip = `${x2},${y2} ${x2 - head * c + head * .5 * s},${y2 - head * s - head * .5 * c} ${x2 - head * c - head * .5 * s},${y2 - head * s + head * .5 * c}`;
+    out += `<line x1="${x1}" y1="${y1}" x2="${x2 - head * .8 * c}" y2="${y2 - head * .8 * s}" class="halo"/><line x1="${x1}" y1="${y1}" x2="${x2 - head * .8 * c}" y2="${y2 - head * .8 * s}"/><polygon points="${tip}"/><circle cx="${x1}" cy="${y1}" r="${o.width * .0022}"/>`;
+  }
+  bd.insertAdjacentHTML('beforeend', `<svg class="pins" viewBox="0 0 ${o.width} ${o.height}" preserveAspectRatio="none" aria-hidden="true">${out}</svg>`);
+};
+/* Captions under an image: never wider than the image, and start at its left edge and sit just below it.
+   Set in % of the figure's width so print keeps the same proportions. */
+const fitCaption = f => {
+  const img = f.querySelector('img'), cap = f.querySelector('figcaption'), ib = f.querySelector('.ib');
+  if (!img || !cap || f.closest('.cap-side') && innerWidth > 720) { if (cap) { cap.style.marginLeft = cap.style.maxWidth = cap.style.top = cap.style.position = ''; } return; }
+  const r = shown(img); if (!r) return;
+  const fb = f.getBoundingClientRect(), ibb = ib.getBoundingClientRect(); if (!fb.width) return;
+  const pc = v => (v / fb.width * 100).toFixed(3) + '%';
+  cap.style.marginLeft = pc(Math.max(0, r.x - fb.left));
+  cap.style.maxWidth = pc(r.w);
+  const below = ibb.bottom - (r.y + r.h);
+  const pw = f.closest('.panel').getBoundingClientRect().width;
+  cap.style.position = below > 1 ? 'relative' : '';
+  cap.style.top = below > 1 ? '-' + (below / pw * 100).toFixed(3) + 'cqw' : '';
+};
+const figs = [...document.querySelectorAll('.panel figure.f')];
+/* Captions in the same row start on the same line: each takes the height of the tallest caption in its row */
+const evenRows = () => {
+  document.querySelectorAll('.panel .bd').forEach(bd => {
+    const caps = [...bd.querySelectorAll(':scope > figure.f > figcaption')].filter(c => !(c.closest('.cap-side') && innerWidth > 720));
+    caps.forEach(c => c.style.minHeight = '');
+    const rows = {};
+    /* On grid pages (six, note-six, nine) every caption shares one height, so every image gets the same space */
+    const grid = bd.closest('.L-six, .L-note-six, .L-nine');
+    caps.forEach(c => { const k = grid ? 'all' : Math.round(c.parentElement.getBoundingClientRect().bottom); (rows[k] ||= []).push(c); });
+    const pw = bd.closest('.panel').getBoundingClientRect().width;
+    Object.values(rows).filter(r => r.length > 1).forEach(r => {
+      const h = Math.max(...r.map(c => c.getBoundingClientRect().height));
+      r.forEach(c => c.style.minHeight = (h / pw * 100).toFixed(3) + 'cqw');
+    });
+  });
+};
+/* Project cover pages: the image on the right never rises above the top of the project title */
+const capOpeners = () => {
+  document.querySelectorAll('.t-opener').forEach(op => {
+    const t = op.querySelector('.op-title'), f = op.querySelector('.bd > figure.f');
+    if (!t || !f) return;
+    f.style.maxHeight = '';
+    if (innerWidth <= 720 && !matchMedia('print').matches) return;
+    const pw = op.closest('.panel').getBoundingClientRect().width;
+    const h = f.getBoundingClientRect().bottom - t.getBoundingClientRect().top;
+    if (h > 0) f.style.maxHeight = (h / pw * 100).toFixed(3) + 'cqw';
+  });
+};
+const fitAll = () => { capOpeners(); figs.forEach(fitCaption); evenRows(); figs.forEach(fitCaption); evenRows(); figs.forEach(fitCaption); };
+let fitQueued = false;
+const queueFit = () => { if (fitQueued) return; fitQueued = true; requestAnimationFrame(() => { fitQueued = false; fitAll(); }); };
+evenRows();
+figs.forEach(f => { const im = f.querySelector('img'); if (im && !im.complete) im.addEventListener('load', queueFit); });
+queueFit();
+addEventListener('resize', fitAll); addEventListener('beforeprint', fitAll); addEventListener('afterprint', fitAll);
+matchMedia('print').addEventListener?.('change', fitAll);
+document.fonts?.ready.then(fitAll);
+
+const pinned = [...document.querySelectorAll('.has-pins')];
+const redraw = () => pinned.forEach(drawPins);
+pinned.forEach(sec => sec.querySelectorAll('img').forEach(im => { im.loading = 'eager'; im.complete ? drawPins(sec) : im.addEventListener('load', () => drawPins(sec)); }));
+addEventListener('resize', redraw); addEventListener('beforeprint', redraw); addEventListener('afterprint', redraw);
+matchMedia('print').addEventListener?.('change', redraw);
+document.fonts?.ready.then(redraw);
+
+if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({block: 'center'});
+}
