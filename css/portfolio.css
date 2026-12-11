@@ -399,3 +399,6 @@ body:not(.doc-guide) .guide{display:none!important}
 @media print{.nav,.site-foot,.pager,.skip{display:none!important}.site .deck{padding:0}}
 /* Home: the cover and about sections need less height than a sheet */
 @media screen and (min-width:721px){.site .t-cover{aspect-ratio:11/6.4}.site .t-about{aspect-ratio:11/7}}
+/* links in a project's details (an opener "meta" row with a URL) */
+.op-meta a{text-decoration:none;border-bottom:1px solid var(--line)}
+.op-meta a:hover{border-color:var(--ink)}

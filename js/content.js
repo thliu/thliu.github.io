@@ -13,6 +13,7 @@
        "hidden": true on a project (in "projects") keeps its pages here but leaves them out of the portfolio.
        "pins": [{"from": 1, "to": 0, "at": [x, y]}] on a page draws an arrow from image 1 to a spot on image 0 (x, y as fractions).
        "height": "74%" on an image makes it take that share of its space, bottom-aligned, leaving white space above.
+       "meta" rows on an opener are ["Label", "Text"], or ["Label", "Text", "https://link"] to make the text a link.
        Leave "src" out (or point at a missing file) and a grey placeholder shows the path to fill.
    - pdf: the downloadable portfolio, linked from the nav bar, the Contact page and the footer.
 */
@@ -561,6 +562,11 @@ window.PORTFOLIO = {
         [
           "Built with",
           "Next.js, Expo, Supabase, Stripe, Claude"
+        ],
+        [
+          "Website",
+          "rosterhq.ai",
+          "https://rosterhq.ai"
         ]
       ],
       "hero": {

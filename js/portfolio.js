@@ -88,7 +88,7 @@ const R = {
   opener: d => { const p = P[idx[d.project]];
     return `<div class="bd"><div class="op-l">${sym(d.project, 'big')}
       <div><p class="op-scale">${esc(p.scale)}</p><h2 class="op-title">${esc(p.title)}</h2><p class="op-concept">${esc(d.concept)}</p></div>
-      <dl class="op-meta">${(d.meta || []).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>${fig(d.hero)}</div>`; },
+      <dl class="op-meta">${(d.meta || []).map(([k, v, href]) => `<dt>${esc(k)}</dt><dd>${href ? `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(v)}</a>` : esc(v)}</dd>`).join('')}</dl></div>${fig(d.hero)}</div>`; },
   idea: d => `${head(d.headline)}<div class="bd"><div class="diagram">${d.diagram === 'image' ? fig(d.image) : (DIAG[d.diagram] ? DIAG[d.diagram]() : '')}
       ${d.labels ? `<ol class="dg-labels">${d.labels.map(l => `<li>${esc(l)}</li>`).join('')}</ol>` : ''}</div>
       <div class="idea-side">${(d.images || []).map(im => fig(im)).join('')}</div></div>`,
