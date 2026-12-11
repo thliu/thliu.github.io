@@ -130,6 +130,9 @@ const pdfLink = (cls, text) => pdf ? `<a class="${cls}" href="${esc(url(pdf.href
 const arrow = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5l4-4M3 14h10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>`;
 const SLUG = document.body.dataset.project;
 
+/* The project list used on Home and the Projects page: a rule, the project's symbol, its name and scale */
+const projectItems = () => `<div class="cover-ruler">${P.map(p => `<a href="${projectUrl(p.slug)}">${sym(p.slug)}<span><strong>${esc(p.title)}</strong>${esc(p.scale)}</span></a>`).join('')}</div>`;
+
 const PAGES = {
   /* Home: one About section (name, statement, photo, "People first" and the three anchors) on a 3-column grid,
      then the five projects. Both sections size to their content, not to a sheet. */
@@ -142,7 +145,7 @@ const PAGES = {
       <div class="ha-body">${ab.headline ? `<h2 class="hd">${esc(ab.headline)}</h2>` : ''}<p class="about-body">${esc(ab.body)}</p></div>
       <dl class="anchors">${ab.anchors.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
     </div></section>`;
-    const strip = `<section class="panel home-sec t-strip" id="projects"><div class="pin"><h2 class="hd">Projects</h2><div class="cover-ruler">${P.map(p => `<a href="${projectUrl(p.slug)}">${sym(p.slug)}<span><strong>${esc(p.title)}</strong>${esc(p.scale)}</span></a>`).join('')}</div></div></section>`;
+    const strip = `<section class="panel home-sec t-strip" id="projects"><div class="pin"><h2 class="hd">Projects</h2>${projectItems()}</div></section>`;
     return about + strip;
   },
   print: () => C.panels.map(panel).join(''),
@@ -155,8 +158,7 @@ const PAGES = {
         <a class="next" href="${projectUrl(next.slug)}"><span>Next project</span>${sym(next.slug)}<strong>${esc(next.title)}</strong></a>
       </nav>`;
   },
-  projects: () => `<section class="page wrap"><h1 class="page-hd">Projects</h1>
-    <ul class="tiles">${P.map(p => `<li><a class="tile" href="${projectUrl(p.slug)}"><span class="tile-sym">${sym(p.slug)}</span><strong>${esc(p.title)}</strong><em>${esc(p.scale)}</em></a></li>`).join('')}</ul></section>`,
+  projects: () => `<section class="panel home-sec t-strip t-projects"><div class="pin"><h1 class="page-hd">Projects</h1>${projectItems()}</div></section>`,
   contact: () => `<section class="page wrap contact"><h1 class="page-hd">Contact</h1>
     <p class="page-lede">${esc(closing.headline || 'Thank you')} for looking. I'd love to hear from you.</p>
     ${contactList()}

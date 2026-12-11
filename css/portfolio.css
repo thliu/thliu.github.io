@@ -329,17 +329,6 @@ body:not(.doc-guide) .guide{display:none!important}
 .page-lede{font:400 clamp(17px,1.6vw,21px)/1.45 var(--text);max-width:40ch;margin:0 0 40px;text-wrap:pretty}
 .page-lede a{text-underline-offset:3px}
 
-/* projects: tiles */
-.tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
-.tile{display:grid;justify-items:center;gap:6px;height:100%;padding:clamp(28px,3vw,44px) 20px clamp(22px,2.4vw,32px);border:1px solid var(--line);border-radius:4px;text-decoration:none;text-align:center;background:#fbfbfa;transition:border-color .2s,background .2s}
-.tile-sym{display:grid;place-items:center;width:100%;aspect-ratio:16/10;margin-bottom:14px}
-.tile-sym svg{height:82%;aspect-ratio:1;width:auto;transition:transform .3s}
-.tile strong{font:400 clamp(22px,2vw,28px)/1.1 var(--serif);letter-spacing:.015em}
-.tile em{font:500 13px/1 var(--text);font-style:normal;color:var(--mute)}
-.tile:hover,.tile:focus-visible{border-color:var(--ink);background:#fff}
-.tile:hover .tile-sym svg{transform:scale(1.05)}
-@media (max-width:960px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:540px){.tiles{grid-template-columns:minmax(0,1fr)}.tile{padding:22px 16px 18px}.tile-sym{aspect-ratio:3/1;margin-bottom:8px}}
 
 /* contact */
 .contact-list{display:grid;grid-template-columns:auto 1fr;gap:16px 40px;margin:0 0 56px;font:400 clamp(18px,1.9vw,24px)/1.3 var(--text)}
@@ -466,4 +455,21 @@ body:not(.doc-guide) .guide{display:none!important}
 .t-home-about .anchors{display:block;margin-top:28px}
 .t-home-about .anchors div{padding:12px 0 13px}
 .t-home-about .anchors dd{margin-top:4px}
+}
+
+/* Projects page: the same items as Home's Projects row (rule, symbol, name, scale), three per row on the shared grid */
+.t-projects .pin{padding-top:5.4cqw}
+.t-projects .page-hd{margin:0 0 1.2cqw}
+.t-projects .cover-ruler{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:4.8cqw}
+.t-projects .cover-ruler svg{width:42%}
+.t-projects .cover-ruler strong{font-size:max(18px,2.1cqw)}
+.t-projects .cover-ruler span{font-size:max(12px,1.1cqw)}
+.t-projects .cover-ruler a:hover strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.t-strip .cover-ruler a:hover svg{transform:translateY(-3px)}
+.t-strip .cover-ruler svg{transition:transform .2s}
+@media (max-width:720px){
+.t-projects .pin{padding-top:28px}
+.t-projects .cover-ruler{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
+.t-projects .cover-ruler svg{width:64px}
+.t-projects .cover-ruler strong{font-size:18px}
 }
