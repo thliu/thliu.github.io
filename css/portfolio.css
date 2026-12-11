@@ -450,3 +450,20 @@ body:not(.doc-guide) .guide{display:none!important}
 .site .t-opener .f .ib img{object-position:left bottom}
 .site .panel + .panel{margin-top:1.2cqw}
 }
+
+/* Home About, option A: Community / Engineering / Design sit under the photo in column 3 as a quiet list
+   (grey label, one line, hairlines), so only the Projects row reads as a row of links */
+@media screen and (min-width:721px){
+.t-home-about .pin{grid-template-areas:"intro intro photo" "body body photo" "body body anchors";grid-template-rows:auto auto 1fr}
+.t-home-about .ha-body{align-self:start}
+.t-home-about .anchors{display:block;align-self:start;margin-top:2.4cqw}
+}
+.t-home-about .anchors div{border-top:1px solid var(--line);padding:1.1cqw 0 1.2cqw}
+.t-home-about .anchors div:last-child{border-bottom:1px solid var(--line)}
+.t-home-about .anchors dt{font:500 max(12px,1.05cqw)/1.2 var(--text);color:var(--mute);letter-spacing:.01em}
+.t-home-about .anchors dd{margin:.35cqw 0 0;font:400 max(14px,1.3cqw)/1.4 var(--text);color:var(--ink)}
+@media (max-width:720px){
+.t-home-about .anchors{display:block;margin-top:28px}
+.t-home-about .anchors div{padding:12px 0 13px}
+.t-home-about .anchors dd{margin-top:4px}
+}
