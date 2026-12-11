@@ -131,7 +131,13 @@ const arrow = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9M4 7.5
 const SLUG = document.body.dataset.project;
 
 const PAGES = {
-  home: () => C.panels.filter(d => d.type === 'cover' || d.type === 'about').map(panel).join(''),
+  /* Home: name, statement and photo; then about; then the five projects along the scale ruler */
+  home: () => {
+    const ph = C.photo ? `<figure class="intro-photo"><img src="${esc(url(C.photo.src))}${C.imageVersion ? '?v=' + encodeURIComponent(C.imageVersion) : ''}" alt="${esc(C.photo.alt || C.name)}" width="768" height="1024"></figure>` : '';
+    const intro = `<section class="panel t-intro"><div class="pin"><div class="bd"><div class="intro-text"><h1 class="cover-name">${esc(C.name)}</h1><p class="cover-st">${esc(C.statement)}</p></div>${ph}</div></div></section>`;
+    const strip = `<section class="panel t-strip"><div class="pin">${head('Projects')}<div class="bd"><div class="cover-ruler">${P.map(p => `<a href="${projectUrl(p.slug)}">${sym(p.slug)}<span><strong>${esc(p.title)}</strong>${esc(p.scale)}</span></a>`).join('')}</div></div></div></section>`;
+    return intro + C.panels.filter(d => d.type === 'about').map(panel).join('') + strip;
+  },
   print: () => C.panels.map(panel).join(''),
   project: () => {
     const i = idx[SLUG], prev = P[(i - 1 + P.length) % P.length], next = P[(i + 1) % P.length];
@@ -163,7 +169,7 @@ const cur = (p, s) => PAGE === p && (!s || s === SLUG) ? ' aria-current="page"' 
 const nav = document.getElementById('nav');
 if (nav && !SHEETS) {
   nav.innerHTML = `<div class="nav-in wrap">
-    <a class="brand" href="${home}">${esc(C.name)}</a>
+    <a class="brand" href="${home}"${C.monogram ? ` aria-label="${esc(C.name)}, home"` : ''}>${C.monogram ? `<img src="${esc(url(C.monogram))}" alt="" width="32" height="32">` : esc(C.name)}</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><span>Menu</span><i></i></button>
     <ul class="nav-links" id="nav-links">
       <li><a href="${home}"${cur('home')}>Home</a></li>

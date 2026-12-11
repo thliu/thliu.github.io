@@ -15,6 +15,8 @@
        "height": "74%" on an image makes it take that share of its space, bottom-aligned, leaving white space above.
        "meta" rows on an opener are ["Label", "Text"], or ["Label", "Text", "https://link"] to make the text a link.
        Leave "src" out (or point at a missing file) and a grey placeholder shows the path to fill.
+   - photo: the picture of you on the home page.
+   - monogram: path to your monogram SVG, shown at the left of the nav bar (leave "" to show your name).
    - pdf: the downloadable portfolio, linked from the nav bar, the Contact page and the footer.
 */
 window.PORTFOLIO = {
@@ -47,6 +49,11 @@ window.PORTFOLIO = {
       "scale": "Community"
     }
   ],
+  "photo": {
+    "src": "images/about/tony.jpg",
+    "alt": "Tony Liu smiling in sunglasses, with the bay behind him"
+  },
+  "monogram": "images/monogram.svg",
   "imageVersion": "2026-12-11g",
   "panels": [
     {

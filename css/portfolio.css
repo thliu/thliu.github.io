@@ -402,3 +402,26 @@ body:not(.doc-guide) .guide{display:none!important}
 /* links in a project's details (an opener "meta" row with a URL) */
 .op-meta a{text-decoration:none;border-bottom:1px solid var(--line)}
 .op-meta a:hover{border-color:var(--ink)}
+
+/* Home: intro (name, statement, photo) and the projects strip that ends the page */
+.t-intro .pin{grid-template-rows:minmax(0,1fr)}
+.t-intro .bd{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:4.8cqw;align-items:end}
+.intro-text{padding-bottom:1cqw}
+.intro-photo{margin:0;height:100%;min-height:0}
+.intro-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;border-radius:2px}
+.t-strip .pin{grid-template-rows:auto minmax(0,1fr)}
+.t-strip .bd{align-content:start}
+.t-strip .cover-ruler{align-self:start;margin:0}
+.t-strip .cover-ruler span{line-height:1.35}
+.t-strip .cover-ruler strong{display:block;font:400 max(14px,1.35cqw)/1.15 var(--serif);letter-spacing:.015em;color:var(--ink);margin-bottom:.3cqw}
+.brand img{display:block;width:32px;height:32px}
+@media screen and (min-width:721px){.site .t-intro{aspect-ratio:11/6.6}.site .t-strip{aspect-ratio:11/3.4}}
+@media (max-width:720px){
+.t-intro .bd{gap:24px}
+.intro-photo{height:auto}
+.intro-photo img{aspect-ratio:4/5;height:auto}
+.t-strip .cover-ruler{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}
+.t-strip .cover-ruler strong{font-size:15px}
+}
+.t-strip .cover-ruler{padding-bottom:0}.t-strip .cover-ruler::after{display:none}
+@media (max-width:720px){.t-intro .cover-st{max-width:none;font-size:17px}}
