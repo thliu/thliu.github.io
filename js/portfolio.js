@@ -286,7 +286,40 @@ const capOpeners = () => {
     if (h > 0) f.style.maxHeight = (h / pw * 100).toFixed(3) + 'cqw';
   });
 };
-const fitAll = () => { capOpeners(); figs.forEach(fitCaption); evenRows(); figs.forEach(fitCaption); evenRows(); figs.forEach(fitCaption); };
+/* Website pages: each section keeps its composition, but gives back the empty band above and below its content,
+   so a section is only as tall as what it shows. Only images limited by width sit in that band, so they keep their size. */
+const fitSections = () => {
+  if (SHEETS || innerWidth <= 720 || matchMedia('print').matches) return false;
+  let changed = false;
+  document.querySelectorAll('.site .panel:not(.home-sec)').forEach(sec => {
+    const bd = sec.querySelector('.pin > .bd'); if (!bd) return;
+    const b = bd.getBoundingClientRect(); if (!b.height) return;
+    let top = Infinity, bottom = -Infinity;
+    const add = r => { if (r && r.height > 0) { top = Math.min(top, r.top ?? r.y); bottom = Math.max(bottom, (r.top ?? r.y) + r.height); } };
+    bd.querySelectorAll(':scope > figure, :scope > div > figure').forEach(f => {
+      const im = f.querySelector('img');
+      if (im) { const r = shown(im); if (!r) { top = -Infinity; return; } add({top: r.y, height: r.h}); }
+      else add(f.querySelector('.ph')?.getBoundingClientRect());
+      add(f.querySelector('figcaption')?.getBoundingClientRect());
+    });
+    bd.querySelectorAll(':scope > :not(figure):not(svg):not(.op-l)').forEach(el => { if (!el.querySelector('figure')) add(el.getBoundingClientRect()); });
+    sec.querySelectorAll('.op-l > *').forEach(el => add(el.getBoundingClientRect()));
+    if (!isFinite(top) || !isFinite(bottom)) return;
+    const slack = Math.max(0, top - b.top) + Math.max(0, b.bottom - bottom);
+    if (slack < 2) return;
+    const s = sec.getBoundingClientRect();
+    sec.style.aspectRatio = `${s.width.toFixed(2)} / ${(s.height - slack + 1).toFixed(2)}`;
+    changed = true;
+  });
+  return changed;
+};
+const resetSections = () => document.querySelectorAll('.site .panel:not(.home-sec)').forEach(sec => sec.style.aspectRatio = '');
+const fitAll = () => {
+  resetSections();
+  capOpeners(); figs.forEach(fitCaption); evenRows(); figs.forEach(fitCaption); evenRows(); figs.forEach(fitCaption);
+  if (fitSections()) { capOpeners(); figs.forEach(fitCaption); evenRows(); figs.forEach(fitCaption); }
+  document.querySelectorAll('.has-pins').forEach(drawPins);
+};
 let fitQueued = false;
 const queueFit = () => { if (fitQueued) return; fitQueued = true; requestAnimationFrame(() => { fitQueued = false; fitAll(); }); };
 evenRows();

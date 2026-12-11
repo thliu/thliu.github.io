@@ -441,3 +441,12 @@ body:not(.doc-guide) .guide{display:none!important}
 .t-strip .cover-ruler svg{width:56px}
 .t-strip .cover-ruler strong{font-size:17px}
 }
+
+/* Project pages (website): the project header sits on the same 3-column grid as Home and the image pages:
+   title, concept and details in column 1, the lead image across columns 2-3 */
+@media screen and (min-width:721px){
+.site .t-opener .bd{grid-template-columns:repeat(3,minmax(0,1fr));gap:2.4cqw}
+.site .t-opener .bd > figure.f{grid-column:2 / 4}
+.site .t-opener .f .ib img{object-position:left bottom}
+.site .panel + .panel{margin-top:1.2cqw}
+}
