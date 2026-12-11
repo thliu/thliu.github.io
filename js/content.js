@@ -54,7 +54,7 @@ window.PORTFOLIO = {
     "alt": "Tony Liu smiling in sunglasses, with the bay behind him"
   },
   "monogram": "images/monogram.svg",
-  "imageVersion": "2026-12-11g",
+  "imageVersion": "2026-12-11h",
   "panels": [
     {
       "type": "cover",

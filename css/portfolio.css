@@ -403,25 +403,41 @@ body:not(.doc-guide) .guide{display:none!important}
 .op-meta a{text-decoration:none;border-bottom:1px solid var(--line)}
 .op-meta a:hover{border-color:var(--ink)}
 
-/* Home: intro (name, statement, photo) and the projects strip that ends the page */
-.t-intro .pin{grid-template-rows:minmax(0,1fr)}
-.t-intro .bd{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:4.8cqw;align-items:end}
-.intro-text{padding-bottom:1cqw}
-.intro-photo{margin:0;height:100%;min-height:0}
-.intro-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;border-radius:2px}
-.t-strip .pin{grid-template-rows:auto minmax(0,1fr)}
-.t-strip .bd{align-content:start}
-.t-strip .cover-ruler{align-self:start;margin:0}
-.t-strip .cover-ruler span{line-height:1.35}
-.t-strip .cover-ruler strong{display:block;font:400 max(14px,1.35cqw)/1.15 var(--serif);letter-spacing:.015em;color:var(--ink);margin-bottom:.3cqw}
-.brand img{display:block;width:32px;height:32px}
-@media screen and (min-width:721px){.site .t-intro{aspect-ratio:11/6.6}.site .t-strip{aspect-ratio:11/3.4}}
+/* Home: sections size to their content and share the project pages' 3-column grid (gap 2.4cqw).
+   About: name + statement and "People first" in columns 1-2, the square photo in column 3 (its top level with the name),
+   the three anchors one per column. Projects: the same headline style as "People first", five symbols across the full width. */
+.site .home-sec{aspect-ratio:auto}
+.home-sec .pin{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:2.4cqw;row-gap:0;padding:5.4cqw 4.8cqw 0}
+.t-home-about .pin{grid-template-areas:"intro intro photo" "body body photo" "anchors anchors anchors";grid-template-rows:auto 1fr auto}
+.ha-intro{grid-area:intro}
+.ha-intro .cover-name{margin-top:-.08em}
+.ha-intro .cover-st{max-width:36ch;margin-top:1.8cqw;font:400 max(17px,2.25cqw)/1.35 var(--text);text-wrap:pretty}
+.ha-photo{grid-area:photo;margin:0;align-self:start}
+.ha-photo img{width:100%;aspect-ratio:1;height:auto;object-fit:cover;border-radius:2px}
+.ha-body{grid-area:body;padding-top:4.8cqw;align-self:end}
+.ha-body .about-body{max-width:none;padding-right:2.4cqw;margin-top:1.6cqw}
+.home-sec .hd{font:600 3.1cqw/1.05 var(--disp);letter-spacing:-.02em;max-width:none}
+.t-home-about .anchors{grid-area:anchors;grid-template-columns:subgrid;column-gap:2.4cqw;margin-top:4.8cqw}
+.t-strip .pin{grid-template-columns:minmax(0,1fr);row-gap:2.4cqw;padding-top:7.2cqw;padding-bottom:6cqw}
+.t-strip .cover-ruler{grid-template-columns:repeat(5,minmax(0,1fr));gap:2.4cqw;margin:0;padding:0}
+.t-strip .cover-ruler::after{display:none}
+.t-strip .cover-ruler a{display:grid;grid-template-rows:auto auto;justify-items:start;padding-top:2.4cqw;border-top:2px solid var(--ink)}
+.t-strip .cover-ruler svg{width:62%;margin:0 0 .4cqw}
+.t-strip .cover-ruler span{text-align:left;line-height:1.35;margin-top:1.2cqw}
+.t-strip .cover-ruler strong{display:block;font:400 max(15px,1.6cqw)/1.15 var(--serif);letter-spacing:.015em;color:var(--ink);margin-bottom:.35cqw}
+.site-foot .brand img{width:28px;height:28px;display:block}
 @media (max-width:720px){
-.t-intro .bd{gap:24px}
-.intro-photo{height:auto}
-.intro-photo img{aspect-ratio:4/5;height:auto}
-.t-strip .cover-ruler{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}
-.t-strip .cover-ruler strong{font-size:15px}
+.home-sec .pin{grid-template-columns:minmax(0,1fr);padding:28px 18px 0}
+.t-home-about .pin{grid-template-areas:"intro" "photo" "body" "anchors";grid-template-rows:none}
+.ha-intro .cover-st{max-width:none;font-size:17px;margin-top:14px}
+.ha-photo{margin-top:24px}
+.ha-body{padding-top:36px}
+.ha-body .about-body{padding-right:0;margin-top:12px}
+.home-sec .hd{font-size:26px}
+.t-home-about .anchors{grid-template-columns:minmax(0,1fr);margin-top:32px;gap:18px}
+.t-strip .pin{padding-top:48px;padding-bottom:40px;row-gap:16px}
+.t-strip .cover-ruler{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}
+.t-strip .cover-ruler a{padding-top:14px}
+.t-strip .cover-ruler svg{width:56px}
+.t-strip .cover-ruler strong{font-size:17px}
 }
-.t-strip .cover-ruler{padding-bottom:0}.t-strip .cover-ruler::after{display:none}
-@media (max-width:720px){.t-intro .cover-st{max-width:none;font-size:17px}}

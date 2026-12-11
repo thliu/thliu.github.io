@@ -131,12 +131,19 @@ const arrow = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9M4 7.5
 const SLUG = document.body.dataset.project;
 
 const PAGES = {
-  /* Home: name, statement and photo; then about; then the five projects along the scale ruler */
+  /* Home: one About section (name, statement, photo, "People first" and the three anchors) on a 3-column grid,
+     then the five projects. Both sections size to their content, not to a sheet. */
   home: () => {
-    const ph = C.photo ? `<figure class="intro-photo"><img src="${esc(url(C.photo.src))}${C.imageVersion ? '?v=' + encodeURIComponent(C.imageVersion) : ''}" alt="${esc(C.photo.alt || C.name)}" width="768" height="1024"></figure>` : '';
-    const intro = `<section class="panel t-intro"><div class="pin"><div class="bd"><div class="intro-text"><h1 class="cover-name">${esc(C.name)}</h1><p class="cover-st">${esc(C.statement)}</p></div>${ph}</div></div></section>`;
-    const strip = `<section class="panel t-strip"><div class="pin">${head('Projects')}<div class="bd"><div class="cover-ruler">${P.map(p => `<a href="${projectUrl(p.slug)}">${sym(p.slug)}<span><strong>${esc(p.title)}</strong>${esc(p.scale)}</span></a>`).join('')}</div></div></div></section>`;
-    return intro + C.panels.filter(d => d.type === 'about').map(panel).join('') + strip;
+    const ab = C.panels.find(d => d.type === 'about') || {anchors: []};
+    const ph = C.photo ? `<figure class="ha-photo"><img src="${esc(url(C.photo.src))}${C.imageVersion ? '?v=' + encodeURIComponent(C.imageVersion) : ''}" alt="${esc(C.photo.alt || C.name)}" width="768" height="768"></figure>` : '';
+    const about = `<section class="panel home-sec t-home-about" id="about"><div class="pin">
+      <div class="ha-intro"><h1 class="cover-name">${esc(C.name)}</h1><p class="cover-st">${esc(C.statement)}</p></div>
+      ${ph}
+      <div class="ha-body">${ab.headline ? `<h2 class="hd">${esc(ab.headline)}</h2>` : ''}<p class="about-body">${esc(ab.body)}</p></div>
+      <dl class="anchors">${ab.anchors.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+    </div></section>`;
+    const strip = `<section class="panel home-sec t-strip" id="projects"><div class="pin"><h2 class="hd">Projects</h2><div class="cover-ruler">${P.map(p => `<a href="${projectUrl(p.slug)}">${sym(p.slug)}<span><strong>${esc(p.title)}</strong>${esc(p.scale)}</span></a>`).join('')}</div></div></section>`;
+    return about + strip;
   },
   print: () => C.panels.map(panel).join(''),
   project: () => {
@@ -193,7 +200,7 @@ if (nav && !SHEETS) {
 document.getElementById('deck').innerHTML = (PAGES[PAGE] || PAGES.home)();
 
 const footEl = document.getElementById('site-foot');
-if (footEl && !SHEETS) footEl.innerHTML = `<div class="wrap foot-in"><a class="brand" href="${home}">${esc(C.name)}</a>
+if (footEl && !SHEETS) footEl.innerHTML = `<div class="wrap foot-in"><a class="brand" href="${home}"${C.monogram ? ` aria-label="${esc(C.name)}, home"` : ''}>${C.monogram ? `<img src="${esc(url(C.monogram))}" alt="" width="28" height="28">` : esc(C.name)}</a>
   <ul>${closing.lines.map(([, v, href]) => `<li><a href="${esc(href)}"${href.startsWith('mailto:') ? '' : ' target="_blank" rel="noopener"'}>${esc(v)}</a></li>`).join('')}<li>${pdfLink('', 'Portfolio PDF')}</li></ul></div>`;
 /* Pins: arrows from a photo to the spot it shows on a drawing on the same page.
    "pins": [{"from": 1, "to": 0, "at": [x, y]}]; from/to are image positions on the page, at is a fraction of the drawing. */
