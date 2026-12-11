@@ -473,3 +473,21 @@ body:not(.doc-guide) .guide{display:none!important}
 .t-projects .cover-ruler svg{width:64px}
 .t-projects .cover-ruler strong{font-size:18px}
 }
+
+/* One heading scale across the site: page titles (Projects, Contact, Page not found) use the same size, weight and
+   spacing as the section headings on Home and the project pages; names (Tony Liu, project titles) keep the serif */
+.site .page-hd{font:600 max(26px,calc(var(--wrapw) * .031))/1.05 var(--disp);letter-spacing:-.02em}
+.site .page{padding-inline:calc(var(--wrapw) * .048);padding-top:calc(var(--wrapw) * .054)}
+.site .page .page-hd{margin-bottom:calc(var(--wrapw) * .024)}
+
+/* Project header: a smaller symbol, and a gray wash running edge to edge (and up under the nav)
+   to set the header apart from the detail sections and give every project the same opening */
+.site{--wash:#e8e8e5}
+.site .op-l .big{width:8cqw;height:8cqw}
+.site .t-opener{background:var(--wash);box-shadow:0 0 0 100vmax var(--wash);clip-path:inset(-100vmax -100vmax 0 -100vmax)}
+.site .t-opener + .panel{margin-top:2.4cqw}
+@media (max-width:720px){
+.site .op-l .big{width:42px;height:42px}
+.site .t-opener .pin{padding-bottom:28px}
+}
+.site .t-opener img[src*=".png"]{mix-blend-mode:multiply}
