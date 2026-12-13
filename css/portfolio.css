@@ -103,6 +103,17 @@ figcaption{font:500 max(12px,1.1cqw)/1.3 var(--text);color:var(--ink)}
 .dg-labels{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:1.6cqw;margin:0;padding:0;list-style:none;font:500 max(12px,1.1cqw)/1.3 var(--text)}
 .dg-labels li{border-top:2px solid var(--ink);padding-top:.7cqw}
 .idea-side{display:grid;grid-auto-rows:minmax(0,1fr);gap:2cqw;min-height:0}
+/* idea pages with text beside the diagram (kicker + note) */
+.idea-side.has-note{grid-auto-rows:auto;align-content:center}
+.idea-text .kicker{font:500 max(11px,1.05cqw)/1 var(--text);color:var(--mute);margin:0 0 1cqw}
+.idea-text .note{align-self:start}
+/* text inside diagrams: Inter, ink; .b medium headings, .m muted, .s small */
+.diagram text{fill:var(--ink);stroke:none;font:400 8px/1 var(--text)}
+.diagram text.b{font-weight:600}
+.diagram text.m{fill:var(--mute)}
+.diagram text.s{font-size:6.8px}
+.diagram text.xs{font-size:6.3px}
+.diagram .solid,.diagram .solid *{fill:var(--ink);stroke:none}
 .t-single .bd{grid-template-columns:minmax(0,1fr) 20cqw}
 .note{font:400 max(13px,1.35cqw)/1.4 var(--text);margin:0;align-self:end;color:#333;text-wrap:pretty}
 .t-row .bd{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}

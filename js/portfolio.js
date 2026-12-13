@@ -54,7 +54,46 @@ const DIAG = {
   }<path class="thin" d="M55 70H275"/></g></svg>`,
   'pavilion-ring': () => `<svg viewBox="-60 -50 120 100" aria-label="Five modules arranged around a ring"><g class="sym">${
     [0,1,2,3,4].map(i => wedge(-90 + i*60 + 3, -90 + i*60 + 57, 12, 44)).join('')
-  }<path class="thin" d="M0 0L${pt(44,210).join(' ')}M0 0L${pt(44,270).join(' ')}"/><circle r="2"/></g></svg>`
+  }<path class="thin" d="M0 0L${pt(44,210).join(' ')}M0 0L${pt(44,270).join(' ')}"/><circle r="2"/></g></svg>`,
+  /* Roster, the problem: four places member records end up, none connected */
+  'roster-scatter': () => `<svg viewBox="0 0 330 150" role="img" aria-label="Four disconnected places where member records live: spreadsheets, inboxes, QR codes and people's memories"><g class="sym">
+    <rect x="17" y="40" width="48" height="36"/><path d="M17 49H65M17 58H65M17 67H65M31 40V76"/>
+    <path d="M106 54V48H154V80H148"/><rect x="100" y="54" width="48" height="32"/><path d="M100 54L124 72L148 54"/>
+    <rect x="184" y="32" width="44" height="44"/><rect x="188" y="36" width="10" height="10"/><rect x="214" y="36" width="10" height="10"/><rect x="188" y="62" width="10" height="10"/>
+    <g class="solid">${[[191,39],[217,39],[191,65],[204,38],[208,46],[203,54],[211,56],[217,52],[206,63],[214,66],[220,70],[209,71]].map(([x, y]) => `<rect x="${x}" y="${y}" width="4" height="4"/>`).join('')}</g>
+    <g class="thin"><ellipse cx="293" cy="56" rx="26" ry="18"/><circle cx="272" cy="80" r="4"/><circle cx="265" cy="88" r="2.5"/></g>
+    ${[[41,'Spreadsheets','Event sign-ups'],[124,'Inboxes','Renewals, receipts'],[206,'QR codes','Check-ins'],[289,'Memories','Who helped last year']].map(([x, t, m]) => `<text x="${x}" y="112" text-anchor="middle">${t}</text><text class="m s" x="${x}" y="124" text-anchor="middle">${m}</text>`).join('')}
+  </g></svg>`,
+  /* Roster, how it works: interactions flow into the Community Graph and back out as growth */
+  'roster-loop': () => {
+    const box = [[10,'Community','interactions',['Events, donations,','memberships, email']],[94,'Roster','connects',['Stripe, PayPal,','Square, Mailchimp,','CSVs']],[178,'Community','Graph',['One record','per person']],[262,'Community','Growth AI',['Recommends the','next best action']]];
+    const out = [[129,['One list of members +','everyone who engaged']],[297,['Custom segments and','AI-supported actions']]];
+    const tip = (x, y, a) => a === 'r' ? `<polygon class="solid" points="${x},${y} ${x-5},${y-3} ${x-5},${y+3}"/>` : `<polygon class="solid" points="${x},${y} ${x-3},${y+5} ${x+3},${y+5}"/>`;
+    return `<svg viewBox="0 0 340 200" role="img" aria-label="Community interactions flow into Roster, which builds the Community Graph; Community Growth AI recommends next actions, which create new interactions"><g class="sym">
+    ${box.map(([x, a, b, sub], i) => `<rect class="${i === 2 ? 'w3' : ''}" x="${x}" y="70" width="70" height="76"/><text class="b" x="${x+35}" y="88" text-anchor="middle">${a}</text><text class="b" x="${x+35}" y="98" text-anchor="middle">${b}</text>${sub.map((l, j) => `<text class="m xs" x="${x+35}" y="${116+j*9}" text-anchor="middle">${l}</text>`).join('')}`).join('')}
+    ${[80,164,248].map(x => `<path d="M${x} 108H${x+8}"/>${tip(x+14, 108, 'r')}`).join('')}
+    ${out.map(([x, l]) => `<path d="M${x} 70V52"/>${tip(x, 46, 'u')}<text class="m s" x="${x}" y="18" text-anchor="middle">Output</text>${l.map((t, j) => `<text class="s" x="${x}" y="${29+j*9}" text-anchor="middle">${t}</text>`).join('')}`).join('')}
+    <path d="M332 108H337V168H4V108H4"/>${tip(10, 108, 'r')}
+    <text x="170" y="186" text-anchor="middle">Continuous community growth</text>
+  </g></svg>`; },
+  /* Roster, the Community Graph: the same people repeated in every list, then one record each with every role linked */
+  'community-graph': () => {
+    const shape = (k, x, y, r) => k === 0 ? `<circle cx="${x}" cy="${y}" r="${r}"/>` : k === 1 ? `<rect x="${x-r*.9}" y="${y-r*.9}" width="${r*1.8}" height="${r*1.8}"/>` : k === 2 ? `<polygon points="${x},${y-r*1.1} ${x+r},${y+r*.75} ${x-r},${y+r*.75}"/>` : `<polygon points="${x},${y-r*1.15} ${x+r*1.15},${y} ${x},${y+r*1.15} ${x-r*1.15},${y}"/>`;
+    const names = ['Ana', 'Ben', 'Cam', 'Dee'];
+    const lists = [['Donors',[0,1]],['Volunteers',[0,2]],['Subscribers',[0,1,3]],['Attendees',[1,2]]];
+    const roles = ['Donor', 'Volunteer', 'Subscriber', 'Attendee'];
+    const links = [[0,0],[0,1],[0,2],[1,0],[1,2],[1,3],[2,1],[2,3],[3,2]];
+    const py = i => 52 + i * 34;
+    return `<svg viewBox="0 0 330 215" role="img" aria-label="Before: four lists (donors, volunteers, subscribers, attendees) repeat the same four people nine times. After: one record per person, each linked to every role they hold, with one person who is only a subscriber marked as a chance to deepen engagement"><g class="sym">
+    <text class="b" x="2" y="14">Before: a list per tool</text><text class="b" x="186" y="14">After: one record per person</text>
+    ${lists.map(([t, ps], c) => { const x = 2 + (c % 2) * 78, y = 44 + Math.floor(c / 2) * 66; return `<text class="b s" x="${x}" y="${y}">${t}</text><path class="w1" d="M${x} ${y+5}H${x+66}"/>${ps.map((p, r) => `${shape(p, x+4, y+18+r*15, 3)}<text class="s" x="${x+11}" y="${y+20.5+r*15}">${names[p]}</text>`).join('')}`; }).join('')}
+    <path d="M160 108H172"/><polygon class="solid" points="178,108 173,105 173,111"/>
+    ${links.map(([p, r]) => `<path class="w1" d="M206 ${py(p)}L275 ${py(r)}"/>`).join('')}
+    <path class="thin" d="M206 ${py(3)}L275 ${py(3)}"/>
+    ${names.map((n, i) => `${shape(i, 200, py(i), 5)}<text x="191" y="${py(i)+3}" text-anchor="end">${n}</text>`).join('')}
+    ${roles.map((r, i) => `<circle class="solid" cx="278" cy="${py(i)}" r="2.5"/><text x="284" y="${py(i)+3}">${r}</text>`).join('')}
+    <text class="m s" x="2" y="200">9 entries, 4 people</text><text class="m s" x="186" y="200">4 people, every role linked.</text><text class="m s" x="186" y="209">Dotted: a chance to deepen engagement</text>
+  </g></svg>`; }
 };
 
 const fig = (im = {}, extra = '') => {
@@ -89,9 +128,9 @@ const R = {
     return `<div class="bd"><div class="op-l">${sym(d.project, 'big')}
       <div><p class="op-scale">${esc(p.scale)}</p><h2 class="op-title">${esc(p.title)}</h2><p class="op-concept">${esc(d.concept)}</p></div>
       <dl class="op-meta">${(d.meta || []).map(([k, v, href]) => `<dt>${esc(k)}</dt><dd>${href ? `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(v)}</a>` : esc(v)}</dd>`).join('')}</dl></div>${fig(d.hero)}</div>`; },
-  idea: d => `${head(d.headline)}<div class="bd"><div class="diagram">${d.diagram === 'image' ? fig(d.image) : (DIAG[d.diagram] ? DIAG[d.diagram]() : '')}
+  idea: d => `${head(d.headline, d)}<div class="bd"><div class="diagram">${d.diagram === 'image' ? fig(d.image) : (DIAG[d.diagram] ? DIAG[d.diagram]() : '')}
       ${d.labels ? `<ol class="dg-labels">${d.labels.map(l => `<li>${esc(l)}</li>`).join('')}</ol>` : ''}</div>
-      <div class="idea-side">${(d.images || []).map(im => fig(im)).join('')}</div></div>`,
+      <div class="idea-side${d.note ? ' has-note' : ''}">${d.kicker || d.note ? `<div class="idea-text">${d.kicker ? `<p class="kicker">${esc(d.kicker)}</p>` : ''}${d.note ? `<p class="note">${esc(d.note)}</p>` : ''}</div>` : ''}${(d.images || []).map(im => fig(im)).join('')}</div></div>`,
   single: d => `${head(d.headline)}<div class="bd">${fig(d.image)}<p class="note">${esc(d.note)}</p></div>`,
   row: d => `${head(d.headline)}<div class="bd">${d.images.map(im => fig(im)).join('')}</div>`,
   stack: d => `${head(d.headline)}<div class="bd"><div class="stack-imgs">${d.images.map(im => fig(im)).join('')}</div><p class="note">${esc(d.note)}</p></div>`,

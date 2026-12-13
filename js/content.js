@@ -556,7 +556,7 @@ window.PORTFOLIO = {
     {
       "type": "opener",
       "project": "roster",
-      "concept": "Software that helps community groups grow",
+      "concept": "Turning community interactions into lasting organizational value",
       "meta": [
         [
           "Year",
@@ -582,6 +582,30 @@ window.PORTFOLIO = {
         "fit": "contain",
         "height": "74%"
       }
+    },
+    {
+      "type": "idea",
+      "project": "roster",
+      "headline": "Great events, scattered records",
+      "diagram": "roster-scatter",
+      "kicker": "The problem",
+      "note": "Membership organizations run great events, but struggle to turn participation into lasting growth. Sign-ups, renewals and volunteer hours end up scattered across spreadsheets, inboxes, QR codes and people's memories."
+    },
+    {
+      "type": "idea",
+      "project": "roster",
+      "headline": "Every interaction feeds the graph",
+      "diagram": "roster-loop",
+      "kicker": "How Roster works",
+      "note": "Roster turns community interactions into lasting organizational value. It pulls in events, donations, memberships and email from the tools an organization already uses, builds them into one Community Graph, and uses Community Growth AI to recommend the next best action. Each action creates new interactions, so the loop keeps growing."
+    },
+    {
+      "type": "idea",
+      "project": "roster",
+      "headline": "One record for every person, not a list for every tool",
+      "diagram": "community-graph",
+      "kicker": "Key design decision",
+      "note": "Most organizations keep a separate list for every tool: donors in Stripe, subscribers in Mailchimp, attendees in a sign-up sheet. But they're often the same people. The volunteer is also a donor; the newsletter reader shows up to every event. Roster's Community Graph merges them into one canonical record per person, so organizations can see who's really involved, in what ways, and where there's room to deepen that relationship."
     },
     {
       "type": "cols",
