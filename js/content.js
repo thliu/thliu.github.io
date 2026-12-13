@@ -612,7 +612,7 @@ window.PORTFOLIO = {
         },
         {
           "src": "images/roster/screen-app.jpg",
-          "caption": "Mobile app: each member's full record, in real time",
+          "caption": "Mobile app: track community engagement, in real time",
           "alt": "Roster mobile app home screen"
         }
       ]
