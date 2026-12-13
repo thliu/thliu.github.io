@@ -84,15 +84,15 @@ const DIAG = {
     const roles = ['Donor', 'Volunteer', 'Subscriber', 'Attendee'];
     const links = [[0,0],[0,1],[0,2],[1,0],[1,2],[1,3],[2,1],[2,3],[3,2]];
     const py = i => 52 + i * 34;
-    return `<svg viewBox="0 0 330 215" role="img" aria-label="Before: four lists (donors, volunteers, subscribers, attendees) repeat the same four people nine times. After: one record per person, each linked to every role they hold, with one person who is only a subscriber marked as a chance to deepen engagement"><g class="sym">
-    <text class="b" x="2" y="14">Before: a list per tool</text><text class="b" x="186" y="14">After: one record per person</text>
+    return `<svg viewBox="0 0 354 215" role="img" aria-label="Before: four lists (donors, volunteers, subscribers, attendees) repeat the same four people nine times. After: one record per person, each linked to every role they hold, with one person who is only a subscriber marked as a chance to deepen engagement"><g class="sym">
+    <text class="b" x="2" y="14">Before: a list per tool</text><text class="b" x="210" y="14">After: one record per person</text>
     ${lists.map(([t, ps], c) => { const x = 2 + (c % 2) * 78, y = 44 + Math.floor(c / 2) * 66; return `<text class="b s" x="${x}" y="${y}">${t}</text><path class="w1" d="M${x} ${y+5}H${x+66}"/>${ps.map((p, r) => `${shape(p, x+4, y+18+r*15, 3)}<text class="s" x="${x+11}" y="${y+20.5+r*15}">${names[p]}</text>`).join('')}`; }).join('')}
-    <path d="M160 108H172"/><polygon class="solid" points="178,108 173,105 173,111"/>
-    ${links.map(([p, r]) => `<path class="w1" d="M206 ${py(p)}L275 ${py(r)}"/>`).join('')}
-    <path class="thin" d="M206 ${py(3)}L275 ${py(3)}"/>
-    ${names.map((n, i) => `${shape(i, 200, py(i), 5)}<text x="191" y="${py(i)+3}" text-anchor="end">${n}</text>`).join('')}
-    ${roles.map((r, i) => `<circle class="solid" cx="278" cy="${py(i)}" r="2.5"/><text x="284" y="${py(i)+3}">${r}</text>`).join('')}
-    <text class="m s" x="2" y="200">9 entries, 4 people</text><text class="m s" x="186" y="200">4 people, every role linked.</text><text class="m s" x="186" y="209">Dotted: a chance to deepen engagement</text>
+    <path d="M163 108H175"/><polygon class="solid" points="181,108 176,105 176,111"/>
+    ${links.map(([p, r]) => `<path class="w1" d="M230 ${py(p)}L299 ${py(r)}"/>`).join('')}
+    <path class="thin" d="M230 ${py(3)}L299 ${py(3)}"/>
+    ${names.map((n, i) => `${shape(i, 224, py(i), 5)}<text x="215" y="${py(i)+3}" text-anchor="end">${n}</text>`).join('')}
+    ${roles.map((r, i) => `<circle class="solid" cx="302" cy="${py(i)}" r="2.5"/><text x="308" y="${py(i)+3}">${r}</text>`).join('')}
+    <text class="m s" x="2" y="200">9 entries, 4 people</text><text class="m s" x="210" y="200">4 people, every role linked.</text><text class="m s" x="210" y="209">Dotted: a chance to deepen engagement</text>
   </g></svg>`; }
 };
 
