@@ -21,7 +21,7 @@
 */
 window.PORTFOLIO = {
   "name": "Tony Liu",
-  "statement": "I'm a builder and designer who solves problems for people, creating spaces, physical and digital, where they belong and build community.",
+  "statement": "I design spaces that bring people together. For 15 years at Meta, I led consumer products across Instagram and Facebook used by hundreds of millions of people every day. Now I'm building the places, physical and digital, where communities form.",
   "projects": [
     {
       "slug": "leimert-threshold",
@@ -71,12 +71,12 @@ window.PORTFOLIO = {
           "Creating belonging in digital and physical spaces."
         ],
         [
-          "Engineering",
-          "Engineer by training, 15 years building products at global scale."
+          "Product",
+          "Deciding what to build, starting from what people actually need."
         ],
         [
           "Design",
-          "Developing solutions grounded in real user needs."
+          "Designing principled, intuitive experiences people want to return to."
         ]
       ]
     },
