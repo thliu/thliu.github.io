@@ -21,7 +21,7 @@
 */
 window.PORTFOLIO = {
   "name": "Tony Liu",
-  "statement": "I design spaces that bring people together. For 15 years at Meta, I led consumer products across Instagram and Facebook used by hundreds of millions of people every day. Now I'm building the places, physical and digital, where communities form.",
+  "statement": "I design spaces that bring people together. For 15 years at Meta, I led Instagram and Facebook products used by hundreds of millions daily. Now I'm building places where communities form.",
   "projects": [
     {
       "slug": "leimert-threshold",
@@ -76,7 +76,7 @@ window.PORTFOLIO = {
         ],
         [
           "Design",
-          "Designing principled, intuitive experiences people want to return to."
+          "Designing intuitive experiences people want to return to."
         ]
       ]
     },
