@@ -128,7 +128,7 @@ const R = {
     return `<div class="bd"><div class="op-l">${sym(d.project, 'big')}
       <div><p class="op-scale">${esc(p.scale)}</p><h2 class="op-title">${esc(p.title)}</h2><p class="op-concept">${esc(d.concept)}</p></div>
       <dl class="op-meta">${(d.meta || []).map(([k, v, href]) => `<dt>${esc(k)}</dt><dd>${href ? `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(v)}</a>` : esc(v)}</dd>`).join('')}</dl></div>${fig(d.hero)}</div>`; },
-  idea: d => `${head(d.headline, d)}<div class="bd"><div class="diagram">${d.diagram === 'image' ? fig(d.image) : (DIAG[d.diagram] ? DIAG[d.diagram]() : '')}
+  idea: d => `${head(d.headline, d)}<div class="bd"><div class="diagram"${d.diagram !== 'image' ? ' tabindex="0"' : ''}>${d.diagram === 'image' ? fig(d.image) : (DIAG[d.diagram] ? DIAG[d.diagram]() : '')}
       ${d.labels ? `<ol class="dg-labels">${d.labels.map(l => `<li>${esc(l)}</li>`).join('')}</ol>` : ''}</div>
       <div class="idea-side${d.note ? ' has-note' : ''}">${d.kicker || d.note ? `<div class="idea-text">${d.kicker ? `<p class="kicker">${esc(d.kicker)}</p>` : ''}${d.note ? `<p class="note">${esc(d.note)}</p>` : ''}</div>` : ''}${(d.images || []).map(im => fig(im)).join('')}</div></div>`,
   single: d => `${head(d.headline)}<div class="bd">${fig(d.image)}<p class="note">${esc(d.note)}</p></div>`,
