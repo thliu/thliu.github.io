@@ -578,7 +578,7 @@ window.PORTFOLIO = {
       ],
       "hero": {
         "src": "images/roster/screen-events-impact.jpg",
-        "caption": "Events and their impact",
+        "alt": "Roster mobile app: events and their impact",
         "fit": "contain",
         "height": "74%"
       }
