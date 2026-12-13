@@ -603,7 +603,7 @@ window.PORTFOLIO = {
       "type": "cols",
       "layout": "wide-side",
       "project": "roster",
-      "headline": "Every member in one place, and the events that grew them",
+      "headline": "Who's involved, what's working, where to grow",
       "images": [
         {
           "src": "images/roster/screen-web.jpg",
@@ -612,7 +612,7 @@ window.PORTFOLIO = {
         },
         {
           "src": "images/roster/screen-app.jpg",
-          "caption": "Mobile app: every interaction, in real time",
+          "caption": "Mobile app: each member's full record, in real time",
           "alt": "Roster mobile app home screen"
         }
       ]
