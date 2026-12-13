@@ -36,8 +36,8 @@ const SYM = {
   /* Leimert: roof plan of three volumes; heavy, medium and light lines read as three roof heights */
   'leimert-threshold': `<path class="w3" d="M-22 -14.6H-12.3V1.9H4.5V14.6H-22Z"/><path class="w2" d="M-12.3 -14.6H4.5V-4.4H22V14.6H4.5"/><path class="w1" d="M4.5 -14.6H22V-4.4"/>`,
   'little-fox': `<path d="M-17 -18L-6 -6H6L17 -18L15 4L0 19L-15 4Z"/><path d="M-5 8L0 13L5 8"/>`,
-  /* Roster: outline of the Roster hand mark, open at the wrist */
-  'roster': `<path d="M-0.38 21.89L0.35 17.07L0.62 15.78L1.20 14.08L1.95 12.61L2.86 11.30L3.97 10.07L5.06 9.12L7.24 7.57L8.20 6.58L14.28 -2.42L14.55 -3.01L14.64 -3.52L14.49 -4.49L13.93 -5.26L13.04 -5.70L12.04 -5.65L11.23 -5.29L10.53 -4.79L6.49 -0.75L6.18 -0.69L5.97 -0.86L5.95 -1.28L8.96 -15.64L8.93 -16.44L8.25 -17.78L7.90 -18.08L7.38 -18.30L6.93 -18.35L6.33 -18.21L5.61 -17.73L5.12 -17.22L4.64 -16.27L1.91 -6.85L1.71 -6.78L1.64 -6.97L3.17 -19.96L2.98 -20.68L2.52 -21.34L1.80 -21.85L1.13 -22.00L0.29 -21.86L-0.63 -21.28L-1.17 -20.75L-1.55 -20.00L-3.62 -7.57L-3.80 -7.68L-3.49 -17.46L-3.82 -18.29L-4.66 -19.04L-5.48 -19.31L-6.03 -19.31L-6.54 -19.19L-7.33 -18.69L-7.90 -17.87L-8.02 -17.39L-9.29 -6.10L-9.42 -6.16L-9.44 -11.89L-9.62 -12.71L-10.01 -13.54L-10.38 -14.05L-10.91 -14.49L-11.45 -14.70L-12.05 -14.74L-12.67 -14.59L-13.31 -14.22L-13.72 -13.78L-13.99 -13.19L-14.64 -3.64L-14.64 -1.80L-14.46 0.15L-14.13 1.92L-13.48 4.13L-10.83 10.43L-13.03 21.91"/>`
+  /* Roster: two columns of people and roles, every person linked to their roles (the Community Graph) */
+  'roster': `<path d="M-17 -15L17 -15M-17 -15L17 15M-17 0L17 -15M-17 0L17 15M-17 15L17 0"/><circle cx="-17" cy="-15" r="3" fill="currentColor" stroke="none"/><circle cx="-17" cy="0" r="3" fill="currentColor" stroke="none"/><circle cx="-17" cy="15" r="3" fill="currentColor" stroke="none"/><circle cx="17" cy="-15" r="3" fill="currentColor" stroke="none"/><circle cx="17" cy="0" r="3" fill="currentColor" stroke="none"/><circle cx="17" cy="15" r="3" fill="currentColor" stroke="none"/>`
 };
 const sym = (slug, cls = '') => `<svg class="${cls}" viewBox="-24 -24 48 48" aria-hidden="true"><g class="sym">${SYM[slug] || ''}</g></svg>`;
 
