@@ -641,8 +641,8 @@ window.PORTFOLIO = {
     }
   ],
   "pdf": {
-    "href": "tony-liu-portfolio.pdf?v=2026-12-12b",
+    "href": "tony-liu-portfolio.pdf?v=2026-12-12c",
     "label": "Download PDF",
-    "size": "PDF, 8.5 MB"
+    "size": "PDF, 11 MB"
   }
 };
