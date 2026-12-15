@@ -62,7 +62,7 @@ const DIAG = {
     <rect x="184" y="32" width="44" height="44"/><rect x="188" y="36" width="10" height="10"/><rect x="214" y="36" width="10" height="10"/><rect x="188" y="62" width="10" height="10"/>
     <g class="solid">${[[191,39],[217,39],[191,65],[204,38],[208,46],[203,54],[211,56],[217,52],[206,63],[214,66],[220,70],[209,71]].map(([x, y]) => `<rect x="${x}" y="${y}" width="4" height="4"/>`).join('')}</g>
     <g class="thin"><ellipse cx="293" cy="56" rx="26" ry="18"/><circle cx="272" cy="80" r="4"/><circle cx="265" cy="88" r="2.5"/></g>
-    ${[[41,'Spreadsheets','Event sign-ups'],[124,'Inboxes','Renewals, receipts'],[206,'QR codes','Check-ins'],[289,'Memories','Who helped last year']].map(([x, t, m]) => `<text x="${x}" y="112" text-anchor="middle">${t}</text><text class="m s" x="${x}" y="124" text-anchor="middle">${m}</text>`).join('')}
+    ${[[41,'Spreadsheets','Event sign-ups'],[124,'Inboxes','Renewals, receipts'],[206,'QR codes','Donations'],[289,'Memories','Who helped last year']].map(([x, t, m]) => `<text x="${x}" y="112" text-anchor="middle">${t}</text><text class="m s" x="${x}" y="124" text-anchor="middle">${m}</text>`).join('')}
   </g></svg>`,
   /* Roster, how it works: interactions flow into the Community Graph and back out as growth */
   'roster-loop': () => {
@@ -158,7 +158,7 @@ const panel = d => {
   if (!id && d.type === 'opener' && !seen.has(d.project)) { id = d.project; seen.add(d.project); }
   const body = (R[d.type] || (() => ''))(d);
   if ((d.guide || d.type === 'guide') && C.layoutGuide === false) return '';
-  return `<section class="panel t-${esc(d.type)}${d.layout ? ' L-' + esc(d.layout) : ''}${d.guide || d.type === 'guide' ? ' guide' : ''}${d.pins || d.callouts ? ' has-pins' : ''}${d.captions === 'side' ? ' cap-side' : ''}"${id ? ` id="${esc(id)}"` : ''}${d.pins || d.callouts ? ` data-pins='${esc(JSON.stringify(d.pins || []))}'` : ''}><div class="pin">${body}${SHEETS ? foot(d.project, i + 1) : ''}</div></section>`;
+  return `<section class="panel t-${esc(d.type)}${d.layout ? ' L-' + esc(d.layout) : ''}${d.guide || d.type === 'guide' ? ' guide' : ''}${d.pins || d.callouts || d.marks ? ' has-pins' : ''}${d.captions === 'side' ? ' cap-side' : ''}${d.wide ? ' wide-fig' : ''}"${id ? ` id="${esc(id)}"` : ''}${d.pins || d.callouts ? ` data-pins='${esc(JSON.stringify(d.pins || []))}'` : ''}${d.marks ? ` data-marks='${esc(JSON.stringify(d.marks))}'` : ''}><div class="pin">${body}${SHEETS ? foot(d.project, i + 1) : ''}</div></section>`;
 };
 
 /* Website pages */
@@ -280,6 +280,17 @@ const drawPins = sec => {
     const ang = Math.atan2(y2 - y1, x2 - x1), c = Math.cos(ang), s = Math.sin(ang);
     const tip = `${x2},${y2} ${x2 - head * c + head * .5 * s},${y2 - head * s - head * .5 * c} ${x2 - head * c - head * .5 * s},${y2 - head * s + head * .5 * c}`;
     out += `<line x1="${x1}" y1="${y1}" x2="${x2 - head * .8 * c}" y2="${y2 - head * .8 * s}" class="halo"/><line x1="${x1}" y1="${y1}" x2="${x2 - head * .8 * c}" y2="${y2 - head * .8 * s}"/><polygon points="${tip}"/><circle cx="${x1}" cy="${y1}" r="${o.width * .0022}"/>`;
+  }
+  /* Marks: a dimension drawn on an image, like the 60° angle on the pavilion seat. Points are fractions of the image */
+  for (const m of JSON.parse(sec.dataset.marks || '[]')) {
+    const t = imgs[m.image] && shown(imgs[m.image]); if (!t) continue;
+    const pt = ([fx, fy]) => [t.x - o.left + t.w * fx, t.y - o.top + t.h * fy];
+    const [vx, vy] = pt(m.at), r = t.w * m.r;
+    const arcPt = e => { const [ex, ey] = pt(e), d = Math.hypot(ex - vx, ey - vy); return [vx + (ex - vx) / d * r, vy + (ey - vy) / d * r]; };
+    const [a1, a2] = m.ends.map(arcPt);
+    out += m.ends.map(e => { const [ex, ey] = pt(e); return `<line class="mk" x1="${vx}" y1="${vy}" x2="${ex}" y2="${ey}"/>`; }).join('')
+      + `<path class="mk" d="M${a1[0]},${a1[1]} A${r},${r} 0 0 1 ${a2[0]},${a2[1]}"/>`
+      + (m.label ? `<text class="mk-t" x="${vx - t.w * .02}" y="${vy}" font-size="${Math.max(11, o.width * .016)}">${esc(m.label)}</text>` : '');
   }
   bd.insertAdjacentHTML('beforeend', `<svg class="pins" viewBox="0 0 ${o.width} ${o.height}" preserveAspectRatio="none" aria-hidden="true">${out}</svg>`);
 };

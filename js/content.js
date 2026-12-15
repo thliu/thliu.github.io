@@ -26,12 +26,12 @@ window.PORTFOLIO = {
     {
       "slug": "leimert-threshold",
       "title": "Leimert Threshold",
-      "scale": "Site"
+      "scale": "Building + Site"
     },
     {
       "slug": "bowtie-library",
       "title": "Bowtie Library",
-      "scale": "Building"
+      "scale": "Building + Site"
     },
     {
       "slug": "lending-pavilion",
@@ -54,7 +54,7 @@ window.PORTFOLIO = {
     "alt": "Tony Liu smiling in sunglasses, with the bay behind him"
   },
   "monogram": "images/monogram.svg",
-  "imageVersion": "2026-12-11h",
+  "imageVersion": "2026-12-15a",
   "panels": [
     {
       "type": "cover",
@@ -63,8 +63,8 @@ window.PORTFOLIO = {
     {
       "type": "about",
       "id": "about",
-      "headline": "People first, then build",
-      "body": "I live in San Francisco and spend much of my time in Hayes Valley, where I'm active in the neighborhood. I like taking an idea from a rough hunch to something people use every day, and I always start with a real problem someone has. To me, caring about people isn't the opposite of understanding technology and design. You need deep empathy to know what to build, and real skill in design and technology to build it well.",
+      "headline": "People + Design + Technology",
+      "body": "I live in San Francisco and spend much of my time in Hayes Valley, where I'm active in the neighborhood. I like taking an idea from a rough hunch to something people use every day, and I always start with a real problem someone has. To me, the best builders care equally about people, design and technology. You need deep empathy to know what to build, and real skill in design and technology to build it well.",
       "anchors": [
         [
           "Community",
@@ -72,7 +72,7 @@ window.PORTFOLIO = {
         ],
         [
           "Product",
-          "Deciding what to build, starting from what people actually need."
+          "Defining what to build, anchored in what people actually need."
         ],
         [
           "Design",
@@ -113,13 +113,26 @@ window.PORTFOLIO = {
     },
     {
       "type": "cols",
+      "layout": "full",
+      "project": "leimert-threshold",
+      "headline": "One stair, five different floors",
+      "images": [
+        {
+          "src": "images/leimert-threshold/precedent-apartment-i.png",
+          "alt": "Plans of Apartment I's five floors, 4F to B1, above program diagrams coloring living, bath, kitchen and stair",
+          "caption": "Precedent: Apartment I, Tokyo, by Kumiko Inui. A winding central stair carves each of its five small floors into L, I and T shapes, and turns the living spaces toward the views as they open up at each level. My drawings of Inui's plans (top) and my own program diagrams (bottom)."
+        }
+      ]
+    },
+    {
+      "type": "cols",
       "layout": "feature-trio",
       "project": "leimert-threshold",
       "headline": "Informal trails, no front door",
       "images": [
         {
-          "src": "images/leimert-threshold/site-plan.png",
-          "alt": "Site plan"
+          "src": "images/leimert-threshold/site-plan-2.jpg",
+          "alt": "Site plan of Dimond Canyon with Leimert Threshold, trails, roads and Leimert Bridge"
         },
         {
           "src": "images/leimert-threshold/site-sign-sq.jpg",
@@ -127,7 +140,8 @@ window.PORTFOLIO = {
         },
         {
           "src": "images/leimert-threshold/site-street.jpg",
-          "caption": "Park Blvd edge: a sidewalk with no way down"
+          "caption": "Leimert Blvd at Park Blvd: a sidewalk with no way down",
+          "alt": "Leimert Blvd at Park Blvd: a sidewalk with no way down"
         },
         {
           "src": "images/leimert-threshold/site-bridge.jpg",
@@ -139,25 +153,38 @@ window.PORTFOLIO = {
           "from": 1,
           "to": 0,
           "at": [
-            0.3844,
-            0.3114
+            0.297,
+            0.311
           ]
         },
         {
           "from": 2,
           "to": 0,
           "at": [
-            0.2487,
-            0.4337
+            0.221,
+            0.465
           ]
         },
         {
           "from": 3,
           "to": 0,
           "at": [
-            0.565,
-            0.578
+            0.657,
+            0.728
           ]
+        }
+      ]
+    },
+    {
+      "type": "cols",
+      "layout": "full",
+      "project": "leimert-threshold",
+      "headline": "The same moves, cut into a canyon",
+      "images": [
+        {
+          "src": "images/leimert-threshold/plan-floor-roof.png",
+          "alt": "Leimert floor plan shaded by upper, middle and lower level, beside the roof plan",
+          "caption": "Like Apartment I, Leimert is cut by a central stair into simple shapes: an L on the upper level, a T on the middle level and an I on the lower level. Where Apartment I stacks five full floors, Leimert splits one floor into three levels a few steps apart, each housing distinct functions with framed views as the building steps down into the canyon."
         }
       ]
     },
@@ -165,15 +192,16 @@ window.PORTFOLIO = {
       "type": "cols",
       "layout": "offset-pair",
       "project": "leimert-threshold",
-      "headline": "A stair that opens toward the trails",
+      "headline": "A building that descends to the trails",
       "images": [
+        {
+          "src": "images/leimert-threshold/render-trails.jpg",
+          "alt": "Rendering of a board-formed concrete building stepping down into the canyon, a cyclist at its door",
+          "caption": "Rendered using AI from my own inputs: photos of my paper model, my site model for placement, and my photos of the site. Seen from the north-northeast, the building steps down into the canyon, with Leimert Bridge behind."
+        },
         {
           "src": "images/leimert-threshold/model-side-2.jpg",
           "caption": "Model cut in section reveals the building's elevation change as it steps down into the canyon"
-        },
-        {
-          "src": "images/leimert-threshold/axo-volumes.png",
-          "caption": "The central stair carves out three levels, each with its own use"
         }
       ]
     },
@@ -184,12 +212,12 @@ window.PORTFOLIO = {
       "headline": "Compressed at the top, open below",
       "images": [
         {
-          "src": "images/leimert-threshold/section-long-line.png",
+          "src": "images/leimert-threshold/section-long-annotated.png",
           "caption": "Long section: as the stair descends into the canyon, ceiling height grows from 6'-6\" to 12'-6\""
         },
         {
           "src": "images/leimert-threshold/section-short.png",
-          "caption": "Short section: the space compresses as visitors return from the canyon toward the entrance"
+          "caption": "Short section: the ceiling height compresses as visitors return from the canyon toward the entrance"
         }
       ],
       "captions": "side"
@@ -233,7 +261,20 @@ window.PORTFOLIO = {
         },
         {
           "src": "images/bowtie-library/sun-study.png",
-          "caption": "Daylight study: the northern site gets better sun all year"
+          "caption": "Daylight study: I compared two sites, one north of the zoo and one south of it. The northern site gets better sun all year."
+        }
+      ]
+    },
+    {
+      "type": "cols",
+      "layout": "full",
+      "project": "bowtie-library",
+      "headline": "Lively below, quiet above",
+      "images": [
+        {
+          "src": "images/bowtie-library/program-circulation.jpg",
+          "alt": "Diagram of a red circulation path climbing from the cafe on 1F to quiet study areas on 3F, with spaces colored by activity level",
+          "caption": "Program and circulation: visitors move from shared activities on the lower floors (cafe, storytime, maker space) to quieter spaces as they climb (reading room, quiet study area, stacks)."
         }
       ]
     },
@@ -244,12 +285,12 @@ window.PORTFOLIO = {
       "headline": "Small on the ground, open above",
       "images": [
         {
-          "src": "images/bowtie-library/plan-l1-line.png",
-          "caption": "Level 1: a compact footprint preserves the park's open spaces and paths"
+          "src": "images/bowtie-library/plan-1f.jpg",
+          "caption": "1F: a compact footprint preserves the park's open spaces and paths"
         },
         {
-          "src": "images/bowtie-library/plan-l2-line.png",
-          "caption": "Level 2: turned 30 degrees, it opens into two asymmetrical wings for storytime and the maker space"
+          "src": "images/bowtie-library/plan-2f.jpg",
+          "caption": "2F: turned 30 degrees clockwise relative to 1F, it opens into two asymmetrical wings for storytime and the maker space"
         }
       ]
     },
@@ -261,26 +302,27 @@ window.PORTFOLIO = {
       "headline": "Quiet floors turn above the park",
       "images": [
         {
-          "src": "images/bowtie-library/plan-l3-line.png",
-          "caption": "Level 3: turned 30 degrees the other way, its two wings hold the reading room and stacks. The upper floors house the library's quieter functions."
+          "src": "images/bowtie-library/plan-3f.png",
+          "caption": "3F: turned 30 degrees counterclockwise relative to 1F, its two wings hold the reading room and stacks. The upper floors house the library's quieter functions."
         }
       ]
     },
     {
       "type": "cols",
-      "layout": "feature-stack",
+      "layout": "stack-note",
       "project": "bowtie-library",
       "headline": "Low at the knot, tall at the wings",
       "images": [
         {
-          "src": "images/bowtie-library/section-long-poche.png",
+          "src": "images/bowtie-library/section-long-dims.jpg",
           "caption": "Long section: ceilings rise from 7'-0\" at the core to 11'-0\" at the wing ends"
         },
         {
           "src": "images/bowtie-library/model-long.jpg",
-          "caption": "Model: each wing rises and opens toward its end"
+          "caption": "Model, looking from the northeast toward the southwest, with a glimpse of the red stair connecting the floors and wings"
         }
-      ]
+      ],
+      "captions": "side"
     },
     {
       "type": "cols",
@@ -346,7 +388,7 @@ window.PORTFOLIO = {
       "layout": "callouts",
       "project": "lending-pavilion",
       "headline": "A modular pavilion for lending",
-      "note": "Next to the Bowtie Library, the pavilion widens what it means to borrow: decentralized, community-driven and run on the honor system. Each module holds a seat, a roof and shelves, and its 60° angles let modules join into many shapes.",
+      "note": "The Lending Pavilion reimagines what it means to borrow: decentralized, community-driven and run on the honor system. Each parallelogram-shaped module is made of 60° and 120° angles, so modules can join into many shapes.",
       "images": [
         {
           "src": "images/lending-pavilion/render-seat.jpg",
@@ -393,6 +435,27 @@ window.PORTFOLIO = {
             0.8,
             0.6
           ]
+        }
+      ],
+      "marks": [
+        {
+          "image": 0,
+          "at": [
+            0.154,
+            0.801
+          ],
+          "ends": [
+            [
+              0.362,
+              0.768
+            ],
+            [
+              0.362,
+              0.83
+            ]
+          ],
+          "r": 0.138,
+          "label": "60°"
         }
       ]
     },
@@ -454,7 +517,8 @@ window.PORTFOLIO = {
           "src": "images/lending-pavilion/config-free-form.png",
           "caption": "Free form"
         }
-      ]
+      ],
+      "sub": "Red lines show circulation. Different configurations let the pavilion adapt to its site and lending needs: some form private nooks, others open a passage through the middle."
     },
     {
       "type": "cols",
@@ -517,6 +581,19 @@ window.PORTFOLIO = {
     },
     {
       "type": "cols",
+      "layout": "full",
+      "project": "kitchen",
+      "headline": "One model to test every option",
+      "images": [
+        {
+          "src": "images/kitchen/model-plan-perspective.png",
+          "alt": "Kitchen floor plan colored by walls, counters, upper cabinets and cooktop, beside a line perspective of the Rhino model",
+          "caption": "I first built a 3D model of the kitchen in Rhino, then used it to generate renderings that tested different material combinations and layouts."
+        }
+      ]
+    },
+    {
+      "type": "cols",
       "layout": "note-six",
       "project": "kitchen",
       "headline": "Six iterations to a decision",
@@ -527,29 +604,24 @@ window.PORTFOLIO = {
           "caption": "Iteration 1: the client's original request"
         },
         {
-          "src": "images/kitchen/iteration-2.jpg",
+          "src": "images/kitchen/iteration-2-marked.jpg",
           "caption": "Iteration 2: two-tone cabinets and a counter on the left side"
         },
         {
-          "src": "images/kitchen/iteration-3.jpg",
+          "src": "images/kitchen/iteration-3-marked.jpg",
           "caption": "Iteration 3: solid upper cabinets, open cabinets above the fridge"
         },
         {
-          "src": "images/kitchen/iteration-4.jpg",
+          "src": "images/kitchen/iteration-4-marked.jpg",
           "caption": "Iteration 4: blue lower cabinets"
         },
         {
-          "src": "images/kitchen/iteration-5.jpg",
+          "src": "images/kitchen/iteration-5-marked.jpg",
           "caption": "Iteration 5: stainless steel appliances"
         },
         {
-          "src": "images/kitchen/iteration-6.jpg",
+          "src": "images/kitchen/iteration-6-marked.jpg",
           "caption": "Final: beige uppers and island, oak lowers, a cooktop and an oven cabinet on the right"
-        },
-        {
-          "src": "images/kitchen/model-3d.jpg",
-          "caption": "My Rhino model, the base for every rendering",
-          "alt": "Line drawing of the kitchen from the Rhino model"
         }
       ]
     },
@@ -589,7 +661,7 @@ window.PORTFOLIO = {
       "headline": "Great events, scattered records",
       "diagram": "roster-scatter",
       "kicker": "The problem",
-      "note": "Membership organizations run great events, but struggle to turn participation into lasting growth. Sign-ups, renewals and volunteer hours end up scattered across spreadsheets, inboxes, QR codes and people's memories."
+      "note": "Community organizations run great events, but struggle to turn participation into lasting growth. Membership records, email subscriptions and in-person conversations end up scattered across spreadsheets, inboxes, QR codes and people's memories."
     },
     {
       "type": "idea",
@@ -598,6 +670,20 @@ window.PORTFOLIO = {
       "diagram": "community-graph",
       "kicker": "Key design decision",
       "note": "Roster's Community Graph keeps one canonical record for every person, linking each interaction they have with the organization, from donations and volunteering to events and email. Organizations can see who's really involved, in what ways, and where there's room to deepen each relationship."
+    },
+    {
+      "type": "cols",
+      "layout": "full",
+      "project": "roster",
+      "wide": true,
+      "headline": "From Holiday Stroll to organization growth",
+      "sub": "One event on Hayes St, followed in person and in Roster.",
+      "images": [
+        {
+          "src": "images/roster/holiday-stroll.jpg",
+          "alt": "Map of the Holiday Stroll along three blocks of Hayes St: the event flyer, the HVNA booth and a merch QR code in person, linked to creating the event, tracking RSVPs and reviewing results in Roster"
+        }
+      ]
     },
     {
       "type": "cols",
@@ -641,8 +727,8 @@ window.PORTFOLIO = {
     }
   ],
   "pdf": {
-    "href": "tony-liu-portfolio.pdf?v=2026-12-12c",
+    "href": "tony-liu-portfolio.pdf?v=2026-12-15",
     "label": "Download PDF",
-    "size": "PDF, 11 MB"
+    "size": "PDF, 9.7 MB"
   }
 };

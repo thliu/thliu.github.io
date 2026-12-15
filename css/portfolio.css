@@ -507,3 +507,13 @@ body:not(.doc-guide) .guide{display:none!important}
 }
 .site .t-opener img[src*=".png"]{mix-blend-mode:multiply}
 .site-foot .copy{margin:0;font:400 14px/1.4 var(--text);color:var(--mute)}
+
+/* December 15 update: angle marks drawn on an image, body-size intros under a headline, and a wide figure that scrolls sideways on phones */
+.pins .mk{stroke:#e8231f;stroke-width:2;fill:none;vector-effect:non-scaling-stroke}
+.pins .mk-t{fill:#e8231f;font-family:var(--text);text-anchor:end;dominant-baseline:middle}
+.t-cols .hd + .sub{font:400 max(14px,1.45cqw)/1.45 var(--text);color:var(--ink);max-width:62ch;margin-top:1.2cqw;text-wrap:pretty}
+@media (max-width:720px){
+.wide-fig .bd{overflow-x:auto;padding-bottom:6px}
+.wide-fig .f{min-width:640px}
+.wide-fig .ib{aspect-ratio:auto!important}
+}
