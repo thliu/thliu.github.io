@@ -242,7 +242,7 @@ document.getElementById('deck').innerHTML = (PAGES[PAGE] || PAGES.home)();
 
 const footEl = document.getElementById('site-foot');
 if (footEl && !SHEETS) footEl.innerHTML = `<div class="wrap foot-in"><p class="copy">© ${new Date().getFullYear()} ${esc(C.name)}</p>
-  <ul>${closing.lines.map(([, v, href]) => `<li><a href="${esc(href)}"${href.startsWith('mailto:') ? '' : ' target="_blank" rel="noopener"'}>${esc(v)}</a></li>`).join('')}<li>${pdfLink('', 'Portfolio PDF')}</li></ul></div>`;
+  <ul>${closing.lines.filter(([, , href]) => !href.startsWith('mailto:')).map(([, v, href]) => `<li><a href="${esc(href)}" target="_blank" rel="noopener">${esc(v)}</a></li>`).join('')}</ul></div>`;
 /* Pins: arrows from a photo to the spot it shows on a drawing on the same page.
    "pins": [{"from": 1, "to": 0, "at": [x, y]}]; from/to are image positions on the page, at is a fraction of the drawing. */
 const shown = img => {
